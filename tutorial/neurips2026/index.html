@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Principles of Deep Representation Learning via Low-Dimensional Models | NeurIPS 2026 Tutorial</title>
+  <meta name="description" content="NeurIPS 2026 tutorial by Yi Ma, Peng Wang, and Qing Qu. Monday, December 7, 2026, 2:00–5:00 PM AEDT, Parkside 1, ICC Sydney.">
+  <link rel="canonical" href="https://deepthink-umich.github.io/tutorial/neurips2026/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://deepthink-umich.github.io/tutorial/neurips2026/">
+  <meta property="og:image" content="https://deepthink-umich.github.io/tutorial/neurips2026/assets/images/teaser.png">
+  <meta property="og:title" content="Principles of Deep Representation Learning via Low-Dimensional Models">
+  <meta property="og:description" content="NeurIPS 2026 tutorial by Yi Ma, Peng Wang, and Qing Qu. Monday, December 7, 2026, 2:00–5:00 PM AEDT, Sydney.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="https://neurips.cc/virtual/2026/137741">NeurIPS 2026 Tutorial</a>
+    <nav aria-label="Sections">
+      <a href="#overview">Overview</a>
+      <a href="#schedule">Schedule</a>
+      <a href="#materials">Materials</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <h1>Principles of Deep Representation Learning <span class="nowrap">via Low-Dimensional Models</span></h1>
+    <div class="people">
+      <a class="person" href="https://people.eecs.berkeley.edu/~yima/">
+        <img src="assets/images/yi-ma.jpg" alt="" width="400" height="400">
+        <span class="name">Yi Ma</span>
+        <span class="affil">HKU & UC&nbsp;Berkeley</span>
+      </a>
+      <a class="person" href="https://peng8wang.github.io/">
+        <img src="assets/images/peng-wang.jpg" alt="" width="400" height="400">
+        <span class="name">Peng Wang</span>
+        <span class="affil">University of Macau</span>
+      </a>
+      <a class="person" href="https://qingqu.engin.umich.edu/">
+        <img src="assets/images/qing-qu.jpg" alt="" width="400" height="391">
+        <span class="name">Qing Qu</span>
+        <span class="affil">University of Michigan</span>
+      </a>
+    </div>
+    <p class="when">
+      Monday, December 7, 2026, 2:00–5:00 PM AEDT<br>
+      Parkside 1, ICC Sydney
+    </p>
+  </section>
+
+  <section id="overview">
+    <h2>Overview</h2>
+    <div class="overview">
+      <div class="overview-text">
+        <!-- First paragraph adapted from the "About this Book" text of
+             "Principles and Practice of Deep Representation Learning". -->
+        <p>
+          In the current era of deep learning, and especially of generative AI,
+          there is significant investment in training very large models. Thus
+          far, such models have been &ldquo;black boxes&rdquo; with opaque
+          internal mechanisms, leading to difficulties in interpretability,
+          reliability, and control. This tutorial is an attempt to open the
+          black box through the perspective of representation learning: why and
+          how deep networks learn compact and information-dense representations
+          of high-dimensional real-world data.
+        </p>
+        <p>
+          The tutorial includes three parts. We begin with the low-dimensional
+          structures of real-world data and how such distributions are learned
+          through denoising and lossy compression. We then explain how deep
+          networks generalize and learn data distributions without the curse
+          of dimensionality. Finally, we show how diffusion models learn
+          representations and how to further evaluate and control them.
+        </p>
+        <!-- <p>
+          The tutorial draws on the open-source textbook
+          <a href="https://ma-lab-berkeley.github.io/deep-representation-learning-book/"><em>Principles and Practice of Deep Representation Learning</em></a>.
+          We begin with the low-dimensional structures of real-world data and
+          how such distributions are learned through denoising and lossy
+          compression. We then explain the design principles of modern network
+          architectures through optimization and information theory, deriving
+          deep representations as unrolled optimization. Finally, we show how
+          these principles lead to methods and models that are efficient,
+          interpretable, and controllable by design, and yet no less powerful
+          than the black-box models they resemble.
+        </p> -->
+      </div>
+      <!-- Teaser: cover figure of the book (ma-lab-berkeley.github.io/deep-representation-learning-book) -->
+      <figure class="teaser">
+        <img src="assets/images/teaser.png" width="1200" height="1203"
+             alt="Data X on low-dimensional curves, its representation Z on separate lines through the origin, and Gaussian noise G, connected by layer-wise maps: steps along the gradient of the rate reduction between X and Z, and along the score between Z and G.">
+      </figure>
+    </div>
+  </section>
+
+  <section id="schedule">
+    <h2>Schedule</h2>
+    <p class="note">PM, Sydney time (AEDT, UTC+11).</p>
+
+    <!--
+      To add a lecture title, abstract, or slides, edit the matching row:
+
+        <td class="what">
+          <span class="part">Part I</span> Lecture title
+          <details><summary>Abstract</summary><p>One paragraph.</p></details>
+        </td>
+        ...
+        <td class="slides"><a href="assets/slides/part1.pdf">Slides</a></td>
+    -->
+    <table class="schedule">
+      <thead>
+        <tr><th>Time</th><th>Session</th><th>Speaker</th><th>Slides</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="time">2:00 – 2:05</td>
+          <td class="what">Opening remarks</td>
+          <td class="who"><a href="https://people.eecs.berkeley.edu/~yima/">Yi Ma</a></td>
+          <td class="slides"></td>
+        </tr>
+        <tr>
+          <td class="time">2:05 – 3:00</td>
+          <td class="what"><span class="part">Part I</span> <span class="tba">Title to be announced</span></td>
+          <td class="who"><a href="https://people.eecs.berkeley.edu/~yima/">Yi Ma</a></td>
+          <td class="slides"><span class="tba">Soon</span></td>
+        </tr>
+        <tr class="pause">
+          <td class="time">3:00 – 3:10</td>
+          <td class="what">Break</td>
+          <td class="who"></td>
+          <td class="slides"></td>
+        </tr>
+        <tr>
+          <td class="time">3:10 – 3:55</td>
+          <td class="what"><span class="part">Part II</span> <span class="tba">Title to be announced</span></td>
+          <td class="who"><a href="https://peng8wang.github.io/">Peng Wang</a></td>
+          <td class="slides"><span class="tba">Soon</span></td>
+        </tr>
+        <tr>
+          <td class="time">3:55 – 4:40</td>
+          <td class="what"><span class="part">Part III</span> <span class="tba">Title to be announced</span></td>
+          <td class="who"><a href="https://qingqu.engin.umich.edu/">Qing Qu</a></td>
+          <td class="slides"><span class="tba">Soon</span></td>
+        </tr>
+        <tr>
+          <td class="time">4:40 – 5:00</td>
+          <td class="what">Questions and answers</td>
+          <td class="who"></td>
+          <td class="slides"></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="materials">
+    <h2>Materials</h2>
+    <dl class="materials">
+      <dt>Slides</dt>
+      <dd>Slides for each part will be linked in the schedule above.</dd>
+
+      <dt>Recording</dt>
+      <dd>
+        A link to the recording will be added here once it is available.
+      </dd>
+
+      <dt>Reading</dt>
+      <dd>
+        S. Buchanan, D. Pai, P. Wang, and Y. Ma,
+        <em>Principles and Practice of Deep Representation Learning</em>:
+        <a href="https://ma-lab-berkeley.github.io/deep-representation-learning-book/">book&nbsp;website</a>,
+        <a href="https://arxiv.org/abs/2606.06624">arXiv</a>.
+      </dd>
+
+      <dt>Earlier tutorials</dt>
+      <dd>
+        <a href="https://low-dim-models-tutorials.github.io/iccv2025-tutorial/">ICCV 2025</a>,
+        <a href="https://low-dim-models-tutorials.github.io/cvpr2024-tutorial/">CVPR 2024</a>.
+      </dd>
+    </dl>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <p>
+    © 2026
+    <a href="https://people.eecs.berkeley.edu/~yima/">Yi Ma</a>,
+    <a href="https://peng8wang.github.io/">Peng Wang</a>,
+    <a href="https://qingqu.engin.umich.edu/">Qing Qu</a>
+  </p>
+</footer>
+
+</body>
+</html>
