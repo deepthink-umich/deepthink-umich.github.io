@@ -21,9 +21,10 @@
 
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="https://neurips.cc/virtual/2026/137741">NeurIPS 2026 Tutorial</a>
+    <a class="brand" href="https://neurips.cc/virtual/2026/loc/sydney/137741">NeurIPS 2026 Tutorial</a>
     <nav aria-label="Sections">
       <a href="#overview">Overview</a>
+      <a href="#audience">Audience</a>
       <a href="#schedule">Schedule</a>
       <a href="#materials">Materials</a>
     </nav>
@@ -38,7 +39,7 @@
       <a class="person" href="https://people.eecs.berkeley.edu/~yima/">
         <img src="assets/images/yi-ma.jpg" alt="" width="400" height="400">
         <span class="name">Yi Ma</span>
-        <span class="affil">HKU & UC&nbsp;Berkeley</span>
+        <span class="affil">HKU &amp; UC&nbsp;Berkeley</span>
       </a>
       <a class="person" href="https://peng8wang.github.io/">
         <img src="assets/images/peng-wang.jpg" alt="" width="400" height="400">
@@ -73,6 +74,7 @@
           how deep networks learn compact and information-dense representations
           of high-dimensional real-world data.
         </p>
+        <!-- TODO: this paragraph can be updated due to the arrangements -->
         <p>
           The tutorial includes three parts. We begin with the low-dimensional
           structures of real-world data and how such distributions are learned
@@ -81,18 +83,6 @@
           of dimensionality. Finally, we show how diffusion models learn
           representations and how to further evaluate and control them.
         </p>
-        <!-- <p>
-          The tutorial draws on the open-source textbook
-          <a href="https://ma-lab-berkeley.github.io/deep-representation-learning-book/"><em>Principles and Practice of Deep Representation Learning</em></a>.
-          We begin with the low-dimensional structures of real-world data and
-          how such distributions are learned through denoising and lossy
-          compression. We then explain the design principles of modern network
-          architectures through optimization and information theory, deriving
-          deep representations as unrolled optimization. Finally, we show how
-          these principles lead to methods and models that are efficient,
-          interpretable, and controllable by design, and yet no less powerful
-          than the black-box models they resemble.
-        </p> -->
       </div>
       <!-- Teaser: cover figure of the book (ma-lab-berkeley.github.io/deep-representation-learning-book) -->
       <figure class="teaser">
@@ -102,20 +92,37 @@
     </div>
   </section>
 
+  <!-- Audience and prerequisites, condensed from the tutorial proposal (Section 2). -->
+  <section id="audience">
+    <h2>Audience</h2>
+    <dl class="info">
+      <dt>Target audience</dt>
+      <dd>
+        Students, researchers, and practitioners in deep learning, generative
+        AI, optimization, theory, vision, and related areas. Newcomers will
+        find a principled introduction to deep representation learning, and
+        experts a unified view linking classical low-dimensional models with
+        modern deep networks.
+      </dd>
+
+      <dt>Prerequisites</dt>
+      <dd>
+        Basic machine learning, linear algebra, optimization, and neural
+        networks. No prior knowledge of low-dimensional modeling is required.
+        For background, see the presenters&rsquo; books,
+        <a href="https://ma-lab-berkeley.github.io/deep-representation-learning-book/"><em>Principles and Practice of Deep Representation Learning</em></a>
+        and
+        <a href="https://book-wright-ma.github.io/"><em>High-Dimensional Data Analysis with Low-Dimensional Models</em></a>.
+      </dd>
+    </dl>
+  </section>
+
   <section id="schedule">
-    <h2>Schedule</h2>
-    <p class="note">PM, Sydney time (AEDT, UTC+11).</p>
+    <h2 class="split">Schedule <span class="note">All times PM, Sydney time (AEDT, UTC+11)</span></h2>
 
-    <!--
-      To add a lecture title, abstract, or slides, edit the matching row:
-
-        <td class="what">
-          <span class="part">Part I</span> Lecture title
-          <details><summary>Abstract</summary><p>One paragraph.</p></details>
-        </td>
-        ...
-        <td class="slides"><a href="assets/slides/part1.pdf">Slides</a></td>
-    -->
+    <!-- Lecture titles and abstracts are from the tutorial proposal (Section 3).
+         To add slides, replace a "Soon" cell with:
+           <td class="slides"><a href="assets/slides/part1.pdf">Slides</a></td> -->
     <table class="schedule">
       <thead>
         <tr><th>Time</th><th>Session</th><th>Speaker</th><th>Slides</th></tr>
@@ -129,7 +136,21 @@
         </tr>
         <tr>
           <td class="time">2:05 – 3:00</td>
-          <td class="what"><span class="part">Part I</span> <span class="tba">Title to be announced</span></td>
+          <td class="what">
+            <span class="part">Part I</span> Introduction, Motivation, and Overview
+            <details>
+              <summary>Abstract</summary>
+              <p>
+                Grounded in Chapters 1, 2, and 9 of the book, this lecture
+                introduces the low-dimensional modeling principles underlying
+                deep representation learning. It connects these geometric
+                principles to the new architectural design of modern GenAI
+                systems, highlighting their profound implications for
+                computation, generalization, interpretability, and downstream
+                applications.
+              </p>
+            </details>
+          </td>
           <td class="who"><a href="https://people.eecs.berkeley.edu/~yima/">Yi Ma</a></td>
           <td class="slides"><span class="tba">Soon</span></td>
         </tr>
@@ -141,20 +162,52 @@
         </tr>
         <tr>
           <td class="time">3:10 – 3:55</td>
-          <td class="what"><span class="part">Part II</span> <span class="tba">Title to be announced</span></td>
+          <td class="what">
+            <span class="part">Part II</span> Optimization for Learning Low-Dimensional Representations
+            <details>
+              <summary>Abstract</summary>
+              <p>
+                Drawing on Chapters 3, 4, and 5 of the book, this lecture
+                explores how optimization landscapes, training dynamics, and
+                regularization principles drive modern GenAI models to discover
+                compact, low-dimensional representations. We then demonstrate
+                how these core principles enable more scalable training and
+                adaptation with improved generalizability.
+              </p>
+            </details>
+          </td>
           <td class="who"><a href="https://peng8wang.github.io/">Peng Wang</a></td>
           <td class="slides"><span class="tba">Soon</span></td>
         </tr>
+        <tr class="pause">
+          <td class="time">3:55 – 4:00</td>
+          <td class="what">Break</td>
+          <td class="who"></td>
+          <td class="slides"></td>
+        </tr>
         <tr>
-          <td class="time">3:55 – 4:40</td>
-          <td class="what"><span class="part">Part III</span> <span class="tba">Title to be announced</span></td>
+          <td class="time">4:00 – 4:45</td>
+          <td class="what">
+            <span class="part">Part III</span> Generalization with Learned Low-Dimensional Representations
+            <details>
+              <summary>Abstract</summary>
+              <p>
+                Drawing on Chapters 6&ndash;8 of the book, this lecture shows
+                how learning low-dimensional representations enables modern
+                GenAI models to transition from memorization to generalization.
+                Moving from theory to practice, we will then establish
+                actionable design principles for building representations that
+                guarantee better generalization.
+              </p>
+            </details>
+          </td>
           <td class="who"><a href="https://qingqu.engin.umich.edu/">Qing Qu</a></td>
           <td class="slides"><span class="tba">Soon</span></td>
         </tr>
         <tr>
-          <td class="time">4:40 – 5:00</td>
+          <td class="time">4:45 – 5:00</td>
           <td class="what">Questions and answers</td>
-          <td class="who"></td>
+          <td class="who"><a href="https://people.eecs.berkeley.edu/~yima/">Yi Ma</a>, <a href="https://qingqu.engin.umich.edu/">Qing Qu</a></td>
           <td class="slides"></td>
         </tr>
       </tbody>
@@ -163,7 +216,7 @@
 
   <section id="materials">
     <h2>Materials</h2>
-    <dl class="materials">
+    <dl class="info">
       <dt>Slides</dt>
       <dd>Slides for each part will be linked in the schedule above.</dd>
 
@@ -177,7 +230,26 @@
         S. Buchanan, D. Pai, P. Wang, and Y. Ma,
         <em>Principles and Practice of Deep Representation Learning</em>:
         <a href="https://ma-lab-berkeley.github.io/deep-representation-learning-book/">book&nbsp;website</a>,
-        <a href="https://arxiv.org/abs/2606.06624">arXiv</a>.
+        <a href="https://arxiv.org/abs/2606.06624">arXiv</a>,
+        <a href="https://ma-lab-berkeley.github.io/deep-representation-learning-book/community.html">course slides and recordings</a>.
+      </dd>
+
+      <!-- Further reading: from the references of the tutorial proposal, plus
+           work on diffusion-model representations; ordered by first author. -->
+      <dt>Further reading</dt>
+      <dd>
+        <ul class="refs">
+          <li>K. H. R. Chan, Y. Yu, C. You, H. Qi, J. Wright, and Y. Ma. <a href="https://jmlr.org/papers/v23/21-0631.html">ReduNet: A White-box Deep Network from the Principle of Maximizing Rate Reduction</a>. <em>Journal of Machine Learning Research</em>, 2022.</li>
+          <li>X. Li, Z. Zhang, X. Li, S. Chen, Z. Zhu, P. Wang, and Q. Qu. <a href="https://arxiv.org/abs/2502.05743">Understanding Representation Dynamics of Diffusion Models via Low-Dimensional Modeling</a>. <em>Advances in Neural Information Processing Systems</em>, 2025.</li>
+          <li>P. Wang, X. Li, C. Yaras, Z. Zhu, L. Balzano, W. Hu, and Q. Qu. <a href="https://jmlr.org/papers/v26/24-0047.html">Understanding Deep Representation Learning via Layerwise Feature Compression and Discrimination</a>. <em>Journal of Machine Learning Research</em>, 2025.</li>
+          <li>P. Wang, H. Liu, D. Pai, Y. Yu, Z. Zhu, Q. Qu, and Y. Ma. <a href="https://arxiv.org/abs/2406.01909">A Global Geometric Analysis of Maximal Coding Rate Reduction</a>. <em>International Conference on Machine Learning</em>, 2024.</li>
+          <li>P. Wang, H. Zhang, Z. Zhang, S. Chen, Y. Ma, and Q. Qu. <a href="https://arxiv.org/abs/2409.02426">Breaking the Curse of Dimensionality: Diffusion Models Efficiently Learn Low-Dimensional Distributions</a>. <em>Journal of Machine Learning Research</em>, 2026.</li>
+          <li>J. Wright and Y. Ma. <a href="https://book-wright-ma.github.io/">High-Dimensional Data Analysis with Low-Dimensional Models: Principles, Computation, and Applications</a>. Cambridge University Press, 2022.</li>
+          <li>C. Yaras, P. Wang, L. Balzano, and Q. Qu. <a href="https://arxiv.org/abs/2406.04112">Compressible Dynamics in Deep Overparameterized Low-Rank Learning &amp; Adaptation</a>. <em>International Conference on Machine Learning</em>, 2024.</li>
+          <li>Y. Yu, S. Buchanan, D. Pai, T. Chu, Z. Wu, S. Tong, H. Bai, Y. Zhai, B. D. Haeffele, and Y. Ma. <a href="https://jmlr.org/papers/v25/23-1547.html">White-Box Transformers via Sparse Rate Reduction: Compression Is All There Is?</a> <em>Journal of Machine Learning Research</em>, 2024.</li>
+          <!-- <li>H. Zhang, J. Zhou, Y. Lu, M. Guo, P. Wang, L. Shen, and Q. Qu. <a href="https://arxiv.org/abs/2310.05264">The Emergence of Reproducibility and Consistency in Diffusion Models</a>. <em>International Conference on Machine Learning</em>, 2024.</li>
+          <li>Z. Zhang, X. Li, X. Li, L. Shi, M. Wu, M. Tao, and Q. Qu. <a href="https://arxiv.org/abs/2512.20963">Generalization of Diffusion Models Arises with a Balanced Representation Space</a>. <em>International Conference on Learning Representations</em>, 2026.</li> -->
+        </ul>
       </dd>
 
       <dt>Earlier tutorials</dt>
