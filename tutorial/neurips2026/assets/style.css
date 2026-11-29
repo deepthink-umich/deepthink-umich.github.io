@@ -120,8 +120,8 @@ h2.split {
 .overview {
   display: grid;
   /* The figure is sized so that its height matches the two paragraphs
-     beside it at full width; if the text changes length, adjust 23.75rem. */
-  grid-template-columns: minmax(0, 1fr) 23.75rem;
+     beside it at full width; if the text changes length, adjust 25.5rem. */
+  grid-template-columns: minmax(0, 1fr) 25.5rem;
   gap: 1.75rem;
   align-items: center;
 }
