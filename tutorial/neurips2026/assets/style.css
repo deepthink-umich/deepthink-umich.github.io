@@ -171,11 +171,17 @@ h2.split {
   font-size: 0.95rem;
 }
 
-/* Schedule */
+/* Schedule. Column widths are fixed, so opening an abstract does not move
+   the columns. The Session column starts where the text of the label rows
+   (Audience, Materials) starts: 9rem label + 1rem gap. */
 .schedule {
   width: 100%;
   border-collapse: collapse;
+  table-layout: fixed;
 }
+.schedule .col-time { width: 10rem; }
+.schedule .col-who { width: 8.5rem; }
+.schedule .col-slides { width: 3.5rem; }
 .schedule th {
   padding: 0.4rem 0.75rem 0.4rem 0;
   border-bottom: 1px solid var(--ink);
@@ -188,21 +194,47 @@ h2.split {
   vertical-align: top;
 }
 .schedule th:last-child,
-.schedule td:last-child { padding-right: 0; }
-.schedule .time { white-space: nowrap; }
+.schedule td:last-child {
+  padding-right: 0;
+  text-align: right;
+}
+.schedule .time,
 .schedule .who { white-space: nowrap; }
 .schedule .part {
   margin-right: 0.4rem;
   font-weight: 700;
 }
 .schedule .tba { color: var(--faint); }
-.schedule .pause td { color: var(--faint); }
-.schedule details { margin-top: 0.15rem; }
-.schedule summary {
+/* Breaks are slimmer and lighter than the sessions around them */
+.schedule .pause td {
+  padding-block: 0.3rem;
   color: var(--faint);
   font-size: 0.95rem;
+}
+
+/* Abstract toggle: plain text with a small chevron in place of the
+   browser's triangle */
+.schedule details { margin-top: 0.1rem; }
+.schedule summary {
+  display: inline-block;
+  color: var(--faint);
+  font-size: 0.95rem;
+  list-style: none;
   cursor: pointer;
 }
+.schedule summary::-webkit-details-marker { display: none; }
+.schedule summary::after {
+  content: "";
+  display: inline-block;
+  width: 0.36em;
+  height: 0.36em;
+  margin-left: 0.45em;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-0.22em) rotate(45deg);
+}
+.schedule details[open] summary::after { transform: translateY(0.05em) rotate(-135deg); }
+.schedule summary:hover { color: var(--accent); }
 .schedule details p {
   margin: 0.3rem 0 0.2rem;
   color: var(--soft);
@@ -253,6 +285,7 @@ footer a { color: var(--soft); }
     max-width: 24rem;
     margin-inline: auto;
   }
+  .schedule .col-time { width: 6.5rem; }
 }
 
 /* Small screens */
@@ -272,6 +305,9 @@ footer a { color: var(--soft); }
   .person .affil { font-size: 0.88rem; }
 
   /* Schedule rows stack: time and speaker on one line, session below */
+  .schedule,
+  .schedule tbody { display: block; }
+  .schedule colgroup,
   .schedule thead { display: none; }
   .schedule tr {
     display: grid;
@@ -280,8 +316,14 @@ footer a { color: var(--soft); }
     padding: 0.5rem 0;
     border-bottom: 1px solid var(--rule);
   }
-  .schedule tbody tr:first-child { border-top: 1px solid var(--ink); }
-  .schedule td { padding: 0; border: 0; }
+  .schedule td,
+  .schedule .pause td { padding: 0; border: 0; }
+  /* A break is a single line: time, then "Break" */
+  .schedule tr.pause { padding: 0.3rem 0; }
+  .schedule .pause td { font-size: 0.92rem; }
+  .schedule .pause .what { grid-row: 1; grid-column: 2 / -1; }
+  .schedule .pause .who,
+  .schedule .pause .slides { display: none; }
   .schedule .time { grid-row: 1; grid-column: 1; font-size: 0.92rem; color: var(--soft); }
   .schedule .who { grid-row: 1; grid-column: 2; font-size: 0.92rem; }
   .schedule .slides { grid-row: 1; grid-column: 3; font-size: 0.92rem; }

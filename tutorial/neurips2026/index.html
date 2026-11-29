@@ -4,17 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Principles of Deep Representation Learning via Low-Dimensional Models | NeurIPS 2026 Tutorial</title>
-  <meta name="description" content="NeurIPS 2026 tutorial by Yi Ma, Peng Wang, and Qing Qu. Monday, December 7, 2026, 2:00–5:00 PM AEDT, Parkside 1, ICC Sydney.">
+  <meta name="description" content="NeurIPS 2026 tutorial by Yi Ma, Qing Qu, and Peng Wang. Monday, December 7, 2026, 2:00–5:00 PM AEDT, Parkside 1, ICC Sydney.">
   <link rel="canonical" href="https://deepthink-umich.github.io/tutorial/neurips2026/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://deepthink-umich.github.io/tutorial/neurips2026/">
   <meta property="og:image" content="https://deepthink-umich.github.io/tutorial/neurips2026/assets/images/teaser.png">
   <meta property="og:title" content="Principles of Deep Representation Learning via Low-Dimensional Models">
-  <meta property="og:description" content="NeurIPS 2026 tutorial by Yi Ma, Peng Wang, and Qing Qu. Monday, December 7, 2026, 2:00–5:00 PM AEDT, Sydney.">
+  <meta property="og:description" content="NeurIPS 2026 tutorial by Yi Ma, Qing Qu, and Peng Wang. Monday, December 7, 2026, 2:00–5:00 PM AEDT, Sydney.">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&amp;display=swap">
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -41,15 +41,15 @@
         <span class="name">Yi Ma</span>
         <span class="affil">HKU &amp; UC&nbsp;Berkeley</span>
       </a>
-      <a class="person" href="https://peng8wang.github.io/">
-        <img src="assets/images/peng-wang.jpg" alt="" width="400" height="400">
-        <span class="name">Peng Wang</span>
-        <span class="affil">University of Macau</span>
-      </a>
       <a class="person" href="https://qingqu.engin.umich.edu/">
         <img src="assets/images/qing-qu.jpg" alt="" width="400" height="391">
         <span class="name">Qing Qu</span>
         <span class="affil">University of Michigan</span>
+      </a>
+      <a class="person" href="https://peng8wang.github.io/">
+        <img src="assets/images/peng-wang.jpg" alt="" width="400" height="400">
+        <span class="name">Peng Wang</span>
+        <span class="affil">University of Macau</span>
       </a>
     </div>
     <p class="when">
@@ -74,14 +74,14 @@
           how deep networks learn compact and information-dense representations
           of high-dimensional real-world data.
         </p>
-        <!-- TODO: this paragraph can be updated due to the arrangements -->
+        <!-- The three parts follow the lectures in the schedule below. -->
         <p>
           The tutorial includes three parts. We begin with the low-dimensional
-          structures of real-world data and how such distributions are learned
-          through denoising and lossy compression. We then explain how deep
-          networks generalize and learn data distributions without the curse
-          of dimensionality. Finally, we show how diffusion models learn
-          representations and how to further evaluate and control them.
+          structures of real-world data and how they guide the design of
+          deep models that learn to represent them. We then explain how these
+          models obtain compact and low-dimensional representations through
+          optimization. Finally, we show how such representations give rise to
+          generalization and how to enhance them further.
         </p>
       </div>
       <!-- Teaser: cover figure of the book (ma-lab-berkeley.github.io/deep-representation-learning-book) -->
@@ -92,7 +92,6 @@
     </div>
   </section>
 
-  <!-- Audience and prerequisites, condensed from the tutorial proposal (Section 2). -->
   <section id="audience">
     <h2>Audience</h2>
     <dl class="info">
@@ -117,25 +116,33 @@
     </dl>
   </section>
 
-  <section id="schedule">
-    <h2 class="split">Schedule <span class="note">All times PM, Sydney time (AEDT, UTC+11)</span></h2>
 
-    <!-- Lecture titles and abstracts are from the tutorial proposal (Section 3).
-         To add slides, replace a "Soon" cell with:
+  <!-- TODO: In the future, add a another figure connecting the three parts. -->
+  <section id="schedule">
+    <h2 class="split">Schedule <span class="note">PM, Sydney time (AEDT, UTC+11)</span></h2>
+
+    <!-- Times follow the NeurIPS page; lecture titles and abstracts are from
+         the tutorial proposal (Section 3). To add slides, replace a "Soon"
+         cell with:
            <td class="slides"><a href="assets/slides/part1.pdf">Slides</a></td> -->
     <table class="schedule">
+      <!-- Fixed column widths (see style.css), so that opening an abstract
+           does not move the columns. -->
+      <colgroup>
+        <col class="col-time"><col><col class="col-who"><col class="col-slides">
+      </colgroup>
       <thead>
-        <tr><th>Time</th><th>Session</th><th>Speaker</th><th>Slides</th></tr>
+        <tr><th scope="col">Time</th><th scope="col">Session</th><th scope="col">Speaker</th><th scope="col">Slides</th></tr>
       </thead>
       <tbody>
         <tr>
-          <td class="time">2:00 – 2:05</td>
+          <td class="time">2:00–2:05</td>
           <td class="what">Opening remarks</td>
           <td class="who"><a href="https://people.eecs.berkeley.edu/~yima/">Yi Ma</a></td>
           <td class="slides"></td>
         </tr>
         <tr>
-          <td class="time">2:05 – 3:00</td>
+          <td class="time">2:05–3:00</td>
           <td class="what">
             <span class="part">Part I</span> Introduction, Motivation, and Overview
             <details>
@@ -155,13 +162,13 @@
           <td class="slides"><span class="tba">Soon</span></td>
         </tr>
         <tr class="pause">
-          <td class="time">3:00 – 3:10</td>
+          <td class="time">3:00–3:10</td>
           <td class="what">Break</td>
           <td class="who"></td>
           <td class="slides"></td>
         </tr>
         <tr>
-          <td class="time">3:10 – 3:55</td>
+          <td class="time">3:10–3:55</td>
           <td class="what">
             <span class="part">Part II</span> Optimization for Learning Low-Dimensional Representations
             <details>
@@ -180,13 +187,13 @@
           <td class="slides"><span class="tba">Soon</span></td>
         </tr>
         <tr class="pause">
-          <td class="time">3:55 – 4:00</td>
+          <td class="time">3:55–4:00</td>
           <td class="what">Break</td>
           <td class="who"></td>
           <td class="slides"></td>
         </tr>
         <tr>
-          <td class="time">4:00 – 4:45</td>
+          <td class="time">4:00–4:45</td>
           <td class="what">
             <span class="part">Part III</span> Generalization with Learned Low-Dimensional Representations
             <details>
@@ -205,7 +212,7 @@
           <td class="slides"><span class="tba">Soon</span></td>
         </tr>
         <tr>
-          <td class="time">4:45 – 5:00</td>
+          <td class="time">4:45–5:00</td>
           <td class="what">Questions and answers</td>
           <td class="who"><a href="https://people.eecs.berkeley.edu/~yima/">Yi Ma</a>, <a href="https://qingqu.engin.umich.edu/">Qing Qu</a></td>
           <td class="slides"></td>
@@ -245,10 +252,10 @@
           <li>P. Wang, H. Liu, D. Pai, Y. Yu, Z. Zhu, Q. Qu, and Y. Ma. <a href="https://arxiv.org/abs/2406.01909">A Global Geometric Analysis of Maximal Coding Rate Reduction</a>. <em>International Conference on Machine Learning</em>, 2024.</li>
           <li>P. Wang, H. Zhang, Z. Zhang, S. Chen, Y. Ma, and Q. Qu. <a href="https://arxiv.org/abs/2409.02426">Breaking the Curse of Dimensionality: Diffusion Models Efficiently Learn Low-Dimensional Distributions</a>. <em>Journal of Machine Learning Research</em>, 2026.</li>
           <li>J. Wright and Y. Ma. <a href="https://book-wright-ma.github.io/">High-Dimensional Data Analysis with Low-Dimensional Models: Principles, Computation, and Applications</a>. Cambridge University Press, 2022.</li>
-          <li>C. Yaras, P. Wang, L. Balzano, and Q. Qu. <a href="https://arxiv.org/abs/2406.04112">Compressible Dynamics in Deep Overparameterized Low-Rank Learning &amp; Adaptation</a>. <em>International Conference on Machine Learning</em>, 2024.</li>
+          <!-- <li>C. Yaras, P. Wang, L. Balzano, and Q. Qu. <a href="https://arxiv.org/abs/2406.04112">Compressible Dynamics in Deep Overparameterized Low-Rank Learning &amp; Adaptation</a>. <em>International Conference on Machine Learning</em>, 2024.</li> -->
           <li>Y. Yu, S. Buchanan, D. Pai, T. Chu, Z. Wu, S. Tong, H. Bai, Y. Zhai, B. D. Haeffele, and Y. Ma. <a href="https://jmlr.org/papers/v25/23-1547.html">White-Box Transformers via Sparse Rate Reduction: Compression Is All There Is?</a> <em>Journal of Machine Learning Research</em>, 2024.</li>
-          <!-- <li>H. Zhang, J. Zhou, Y. Lu, M. Guo, P. Wang, L. Shen, and Q. Qu. <a href="https://arxiv.org/abs/2310.05264">The Emergence of Reproducibility and Consistency in Diffusion Models</a>. <em>International Conference on Machine Learning</em>, 2024.</li>
-          <li>Z. Zhang, X. Li, X. Li, L. Shi, M. Wu, M. Tao, and Q. Qu. <a href="https://arxiv.org/abs/2512.20963">Generalization of Diffusion Models Arises with a Balanced Representation Space</a>. <em>International Conference on Learning Representations</em>, 2026.</li> -->
+          <li>H. Zhang, J. Zhou, Y. Lu, M. Guo, P. Wang, L. Shen, and Q. Qu. <a href="https://arxiv.org/abs/2310.05264">The Emergence of Reproducibility and Consistency in Diffusion Models</a>. <em>International Conference on Machine Learning</em>, 2024.</li>
+          <li>Z. Zhang, X. Li, X. Li, L. Shi, M. Wu, M. Tao, and Q. Qu. <a href="https://arxiv.org/abs/2512.20963">Generalization of Diffusion Models Arises with a Balanced Representation Space</a>. <em>International Conference on Learning Representations</em>, 2026.</li>
         </ul>
       </dd>
 
@@ -266,8 +273,8 @@
   <p>
     © 2026
     <a href="https://people.eecs.berkeley.edu/~yima/">Yi Ma</a>,
-    <a href="https://peng8wang.github.io/">Peng Wang</a>,
-    <a href="https://qingqu.engin.umich.edu/">Qing Qu</a>
+    <a href="https://qingqu.engin.umich.edu/">Qing Qu</a>,
+    <a href="https://peng8wang.github.io/">Peng Wang</a>
   </p>
 </footer>
 
