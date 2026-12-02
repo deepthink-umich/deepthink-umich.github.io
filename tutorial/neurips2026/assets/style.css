@@ -61,7 +61,7 @@ a:hover { text-decoration: underline; text-underline-offset: 0.18em; }
 /* Hero */
 .hero {
   text-align: center;
-  padding-top: 2.75rem;
+  padding-top: 2rem;
 }
 h1 {
   margin: 0 auto;
@@ -70,29 +70,51 @@ h1 {
   font-weight: 700;
   line-height: 1.22;
 }
+/* Under the speakers: the date on one line; the place on the next, with
+   the button to the NeurIPS virtual session beside it */
 .when {
-  margin: 1.1rem 0 0;
+  margin: 0.7rem 0 0;
   color: var(--soft);
+}
+.when span { display: block; }
+.when span + span { margin-top: 0.25rem; }
+.button {
+  display: inline-block;
+  margin-left: 0.7rem;
+  padding: 0.2rem 0.85rem;
+  border-radius: 0.4rem;
+  background: var(--accent);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 700;
+}
+.button:hover {
+  background: #164d8e;
+  text-decoration: none;
 }
 
 /* Speakers, shown in the hero under the title */
 .hero .people {
   max-width: 44rem;
-  margin-top: 1.5rem;
+  margin-top: 1.2rem;
   padding-top: 0;
 }
 .hero .person img {
-  width: 8rem;
+  width: 6.5rem;
   max-width: 100%;
   height: auto;
   aspect-ratio: 1;
-  margin-bottom: 0.7rem;
+  margin-bottom: 0.5rem;
 }
-.hero .person .name { font-size: 1.2rem; }
-.hero .person .affil { font-size: 1rem; }
+.hero .person .name { font-size: 1.2rem; line-height: 1.35; }
+.hero .person .affil { font-size: 1rem; line-height: 1.45; }
+/* Student organizers: one line under the speakers, with a bold label */
+.organizers { margin: 0.8rem 0 0; }
 
 /* Sections */
 section[id] { margin-top: 2.5rem; }
+/* The hero is kept short, so that the overview starts on the first screen */
+.hero + section { margin-top: 2rem; }
 h2 {
   margin: 0 0 0.9rem;
   padding-bottom: 0.3rem;
@@ -245,20 +267,22 @@ h2.split {
 .info {
   display: grid;
   grid-template-columns: 9rem 1fr;
-  gap: 0.45rem 1rem;
+  gap: 0.9rem 1rem;
   margin: 0;
 }
 .info dt { font-weight: 700; }
 .info dd { margin: 0; }
 
-/* Reading list inside a row */
+/* Book and paper lists inside a row */
 .refs {
   margin: 0;
-  padding: 0;
+  /* The top padding puts the first line on the baseline of the row label */
+  padding: 0.12rem 0 0;
   list-style: none;
   font-size: 0.95rem;
+  line-height: 1.5;
 }
-.refs li { margin-bottom: 0.45rem; }
+.refs li { margin-bottom: 0.65rem; }
 .refs li:last-child { margin-bottom: 0; }
 
 /* Footer */
@@ -293,14 +317,22 @@ footer a { color: var(--soft); }
   body { font-size: 1rem; }
   .site-header .wrap { min-height: 3rem; }
   .site-header nav { display: none; }
-  .hero { padding-top: 2rem; }
+  .hero { padding-top: 1.5rem; }
   h1 { font-size: 1.7rem; }
   .nowrap { white-space: normal; }
+  .when { margin-top: 0.6rem; }
+  /* The button no longer fits beside the place: it goes below */
+  .button {
+    display: block;
+    width: fit-content;
+    margin: 0.5rem auto 0;
+  }
   .person img { width: 5.25rem; height: 5.25rem; }
-  .hero .people { margin-top: 1.1rem; }
-  .hero .person img { width: 6.25rem; margin-bottom: 0.5rem; }
+  .hero .people { margin-top: 0.9rem; }
+  .hero .person img { width: 5.5rem; margin-bottom: 0.4rem; }
   .hero .person .name { font-size: 1.05rem; }
   .hero .person .affil { font-size: 0.9rem; }
+  .organizers { margin-top: 0.7rem; }
   .person .name { font-size: 1rem; }
   .person .affil { font-size: 0.88rem; }
 
