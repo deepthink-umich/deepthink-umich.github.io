@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Research Thrusts | DeepThink Lab</title>
-    <meta name="description" content="Research Thrusts - DeepThink Lab at the University of Michigan">
+    <meta name="description" content="Research at the DeepThink Lab, University of Michigan: the science of AI (representations, generalization, learning dynamics) and AI for science and healthcare.">
     <link rel="icon" type="image/svg+xml" href="./fig/DeepThink_logo_square.svg">
     <link rel="stylesheet" href="styles.css">
     <link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@300;400;500;600;700&family=Crimson+Text:wght@400;600;700&display=swap" rel="stylesheet">
@@ -41,7 +41,7 @@
         <div class="container">
             <div class="page-header">
                 <h2 class="section-title">Research Thrusts</h2>
-                <p class="section-subtitle">Foundations of AI and scientific machine learning directions pursued by the DeepThink Lab.</p>
+                <p class="section-subtitle">Understanding how AI learns through low-dimensional structure, and putting that understanding to work in science and healthcare.</p>
             </div>
             <!-- Research Tabs/Buttons -->
             <div class="research-tabs" role="tablist" aria-label="Research areas">
@@ -51,25 +51,43 @@
                 </button>
                 <button class="research-tab" type="button" role="tab" id="research-tab-1" aria-selected="false" aria-controls="research-panel-1" tabindex="-1" data-tab="1">
                     <div class="tab-icon"><i class="fas fa-flask"></i></div>
-                    <div class="tab-title">AI for Science</div>
+                    <div class="tab-title">AI for Science &amp; Healthcare</div>
                 </button>
             </div>
 
             <!-- Research Content Panels -->
             <div class="research-panels">
-                <!-- Thrust I: Science of AI -->
+                <!-- Science of AI -->
                 <div class="research-panel active" id="research-panel-0" role="tabpanel" aria-labelledby="research-tab-0" data-panel="0">
                     <div class="panel-content standalone">
-                        <p class="panel-intro">Our work centers on three complementary directions: representation, generalization, and efficiency.</p>
+                        <p class="panel-intro">We study how modern AI models learn through three questions: what their representations encode, when they generalize, and how their weights evolve during training. Low-dimensional structure is the common thread.</p>
                         <div class="science-thrust-grid">
                             <article class="science-thrust-card">
-                                <h4 class="science-thrust-title">Representation</h4>
-                                <p class="science-thrust-text">We study how deep models organize high-dimensional data into structured, low-dimensional features that support their functionality.</p>
+                                <div class="science-thrust-head">
+                                    <figure class="science-thrust-figure">
+                                        <img src="fig/research/representations.jpg" alt="Input data on low-dimensional curves mapped by a network to well-separated learned features" width="1252" height="448" loading="lazy">
+                                    </figure>
+                                    <div class="science-thrust-body">
+                                        <h4 class="science-thrust-title">Representations</h4>
+                                        <p class="science-thrust-question">What do representations encode, and how do they emerge across layers?</p>
+                                    </div>
+                                </div>
+                                <p class="science-thrust-text">We gave one of the first rigorous explanations of <em>neural collapse</em>, showing that its strikingly regular geometry emerges as a global optimum of a simplified training objective. We then traced how this geometry arises through depth: representations compress progressively across layers, with within-class variation shrinking at a geometric rate until it collapses at the final layer. Together, these results form a mathematical framework for interpreting how deep networks store and organize knowledge.</p>
                                 <div class="science-resource-group">
                                     <div class="science-resource-cells">
                                         <div class="science-resource-cell">
                                             <span class="science-resource-label">Reading List</span>
                                             <a class="science-resource-primary-link" href="https://heimine.github.io/neural_collapse/" target="_blank" rel="noopener noreferrer">Neural Collapse and Representation Learning</a>
+                                        </div>
+                                        <div class="science-resource-cell">
+                                            <span class="science-resource-label">Tutorials &amp; Slides</span>
+                                            <div class="science-resource-links">
+                                                <a class="science-resource-primary-link" href="tutorial/neurips2026/index.html" target="_blank" rel="noopener noreferrer">NeurIPS'26 Tutorial</a>
+                                                <a class="science-resource-primary-link" href="https://low-dim-models-tutorials.github.io/iccv2025-tutorial/" target="_blank" rel="noopener noreferrer">ICCV'25 Tutorial</a>
+                                                <a class="science-resource-primary-link" href="https://cvpr2024-tutorial-low-dim-models.github.io/" target="_blank" rel="noopener noreferrer">CVPR'24 Tutorial</a>
+                                                <a class="science-resource-primary-link" href="https://qingqu.engin.umich.edu/wp-content/uploads/sites/42/2024/05/Lecture-1.pdf" target="_blank" rel="noopener noreferrer">Lecture Slides 1</a>
+                                                <a class="science-resource-primary-link" href="https://qingqu.engin.umich.edu/wp-content/uploads/sites/42/2024/05/Lecture-2.pdf" target="_blank" rel="noopener noreferrer">Lecture Slides 2</a>
+                                            </div>
                                         </div>
                                         <div class="science-resource-cell science-resource-cell-disclosure">
                                             <div class="science-resource-cell-head">
@@ -96,9 +114,17 @@
                                                         </h5>
                                                         <p class="research-paper-meta"><span class="research-paper-authors">Peng Wang*, Xiao Li*, Can Yaras, Zhihui Zhu, Laura Balzano, Wei Hu, Qing Qu.</span><span class="research-paper-venue-inline">JMLR 2025</span></p>
                                                     </article>
+                                                    <article class="research-paper-card">
+                                                        <h5 class="research-paper-title">
+                                                            <a href="https://arxiv.org/abs/2502.05743" target="_blank" rel="noopener noreferrer">
+                                                                Understanding Representation Dynamics of Diffusion Models via Low-Dimensional Modeling
+                                                            </a>
+                                                        </h5>
+                                                        <p class="research-paper-meta"><span class="research-paper-authors">Xiao Li*, Zekai Zhang*, Xiang Li, Siyi Chen, Zhihui Zhu, Peng Wang, Qing Qu.</span><span class="research-paper-venue-inline">NeurIPS'25</span></p>
+                                                    </article>
                                                     <article class="research-paper-card has-award">
                                                         <h5 class="research-paper-title">
-                                                            <a href="https://arxiv.org/abs/2105.02375" target="_blank" rel="noopener noreferrer">
+                                                            <a href="https://proceedings.neurips.cc/paper/2021/hash/f92586a25bb3145facd64ab20fd554ff-Abstract.html" target="_blank" rel="noopener noreferrer">
                                                                 A Geometric Analysis of Neural Collapse with Unconstrained Features
                                                             </a>
                                                         </h5>
@@ -115,13 +141,28 @@
                                 </div>
                             </article>
                             <article class="science-thrust-card">
-                                <h4 class="science-thrust-title">Generalization</h4>
-                                <p class="science-thrust-text">We aim to explain when deep models learn underlying distributions instead of memorizing samples, and how this transition depends on model architecture, optimization, and data.</p>
+                                <div class="science-thrust-head">
+                                    <figure class="science-thrust-figure">
+                                        <img src="fig/research/generalization.jpg" alt="With more training data, a diffusion model moves from reproducing training faces to generating new ones" width="1252" height="448" loading="lazy">
+                                    </figure>
+                                    <div class="science-thrust-body">
+                                        <h4 class="science-thrust-title">Generalization</h4>
+                                        <p class="science-thrust-question">When do generative models learn the data distribution rather than memorize training examples?</p>
+                                    </div>
+                                </div>
+                                <p class="science-thrust-text">We provided early empirical evidence that diffusion models transition from memorization to generalization, and developed a mathematical framework that explains this transition through low-dimensional data geometry. The number of training samples needed to generalize scales linearly with the intrinsic dimension of the data, which explains how these models overcome the curse of dimensionality. The same view extends to in-context learning, and it gives us practical tools for controllable generation, watermarking, and preventing memorization and model collapse.</p>
                                 <div class="science-resource-group">
                                     <div class="science-resource-cells">
                                         <div class="science-resource-cell">
                                             <span class="science-resource-label">Reading List</span>
                                             <a class="science-resource-primary-link" href="https://github.com/huijieZH/Awesome-Diffusion-Models-Memorization-Generalization" target="_blank" rel="noopener noreferrer">Memorization and Generalization of Diffusion Models</a>
+                                        </div>
+                                        <div class="science-resource-cell">
+                                            <span class="science-resource-label">Tutorials &amp; Slides</span>
+                                            <div class="science-resource-links">
+                                                <a class="science-resource-primary-link" href="https://icml-2025-tutorial.github.io/diffusion-models/" target="_blank" rel="noopener noreferrer">ICML'25 Tutorial</a>
+                                                <a class="science-resource-primary-link" href="https://qingqu.engin.umich.edu/wp-content/uploads/sites/42/2024/12/Slides-Qu.pdf" target="_blank" rel="noopener noreferrer">Lecture Slides</a>
+                                            </div>
                                         </div>
                                         <div class="science-resource-cell science-resource-cell-disclosure">
                                             <div class="science-resource-cell-head">
@@ -140,6 +181,38 @@
                                             </div>
                                             <div class="science-disclosure-panel" id="generalization-works" hidden>
                                                 <div class="research-paper-list">
+                                                    <article class="research-paper-card">
+                                                        <h5 class="research-paper-title">
+                                                            <a href="https://arxiv.org/abs/2409.02426" target="_blank" rel="noopener noreferrer">
+                                                                Breaking the Curse of Dimensionality: Diffusion Models Efficiently Learn Low-Dimensional Distributions
+                                                            </a>
+                                                        </h5>
+                                                        <p class="research-paper-meta"><span class="research-paper-authors">Peng Wang*, Huijie Zhang*, Zekai Zhang, Siyi Chen, Yi Ma, Qing Qu.</span><span class="research-paper-venue-inline">JMLR 2026</span></p>
+                                                    </article>
+                                                    <article class="research-paper-card has-award">
+                                                        <h5 class="research-paper-title">
+                                                            <a href="https://arxiv.org/abs/2512.20963" target="_blank" rel="noopener noreferrer">
+                                                                Generalization of Diffusion Models Arises with a Balanced Representation Space
+                                                            </a>
+                                                        </h5>
+                                                        <p class="research-paper-meta"><span class="research-paper-authors">Zekai Zhang*, Xiao Li*, Xiang Li, Lianghe Shi, Meng Wu, Molei Tao, Qing Qu.</span><span class="research-paper-venue-inline">ICLR'26</span></p>
+                                                        <div class="research-paper-award">
+                                                            <i class="fas fa-award"></i>
+                                                            <span>Oral Presentation at DeepMath'25</span>
+                                                        </div>
+                                                    </article>
+                                                    <article class="research-paper-card has-award">
+                                                        <h5 class="research-paper-title">
+                                                            <a href="https://arxiv.org/abs/2505.14808" target="_blank" rel="noopener noreferrer">
+                                                                Out-of-Distribution Generalization of In-Context Learning: A Low-Dimensional Subspace Perspective
+                                                            </a>
+                                                        </h5>
+                                                        <p class="research-paper-meta"><span class="research-paper-authors">Soo Min Kwon*, Alec S. Xu*, Can Yaras, Laura Balzano, Qing Qu.</span><span class="research-paper-venue-inline">AISTATS'26</span></p>
+                                                        <div class="research-paper-award">
+                                                            <i class="fas fa-award"></i>
+                                                            <span>Best Paper Award at AISTATS'26 CauScale Workshop</span>
+                                                        </div>
+                                                    </article>
                                                     <article class="research-paper-card has-award">
                                                         <h5 class="research-paper-title">
                                                             <a href="https://arxiv.org/abs/2509.16499" target="_blank" rel="noopener noreferrer">
@@ -152,18 +225,10 @@
                                                             <span>Spotlight Presentation (top 3.2%)</span>
                                                         </div>
                                                     </article>
-                                                    <article class="research-paper-card">
-                                                        <h5 class="research-paper-title">
-                                                            <a href="https://arxiv.org/abs/2409.02426" target="_blank" rel="noopener noreferrer">
-                                                                Diffusion Models Learn Low-Dimensional Distributions via Subspace Clustering
-                                                            </a>
-                                                        </h5>
-                                                        <p class="research-paper-meta"><span class="research-paper-authors">Peng Wang*, Huijie Zhang*, Zekai Zhang, Siyi Chen, Yi Ma, Qing Qu.</span><span class="research-paper-venue-inline">arXiv 2024</span></p>
-                                                    </article>
                                                     <article class="research-paper-card has-award">
                                                         <h5 class="research-paper-title">
                                                             <a href="https://arxiv.org/abs/2310.05264" target="_blank" rel="noopener noreferrer">
-                                                                The Emergence of Reproducibility and Generalizability in Diffusion Models
+                                                                The Emergence of Reproducibility and Consistency in Diffusion Models
                                                             </a>
                                                         </h5>
                                                         <p class="research-paper-meta"><span class="research-paper-authors">Huijie Zhang*, Jinfan Zhou*, Yifu Lu, Minzhe Guo, Liyue Shen, Qing Qu.</span><span class="research-paper-venue-inline">ICML'24</span></p>
@@ -179,16 +244,51 @@
                                 </div>
                             </article>
                             <article class="science-thrust-card">
-                                <h4 class="science-thrust-title">Efficiency</h4>
-                                <p class="science-thrust-text">We develop low-complexity principles to help deep models train and run efficiently.</p>
+                                <div class="science-thrust-head">
+                                    <figure class="science-thrust-figure">
+                                        <img src="fig/research/learning-dynamics.jpg" alt="Singular values over the course of training for an MLP and a ViT-B, dominated by a few leading directions" width="1252" height="448" loading="lazy">
+                                    </figure>
+                                    <div class="science-thrust-body">
+                                        <h4 class="science-thrust-title">Learning Dynamics</h4>
+                                        <p class="science-thrust-question">How do model weights evolve during training and adaptation?</p>
+                                    </div>
+                                </div>
+                                <p class="science-thrust-text">We show that the learning dynamics of gradient descent are themselves low-dimensional. For suitably initialized deep linear networks trained on low-dimensional data, we prove that each weight matrix changes only within an invariant low-dimensional subspace, and we observe similar behavior in the deeper layers of nonlinear networks. This explains why low-rank training and adaptation can match full-model performance, and it leads directly to compressed training and to <a href="https://arxiv.org/abs/2406.04112" target="_blank" rel="noopener noreferrer">Deep LoRA</a>, which reduces overfitting when fine-tuning data are scarce.</p>
                                 <div class="science-resource-group">
                                     <div class="science-resource-cells">
-                                        <div class="science-resource-cell science-resource-cell-disclosure science-resource-cell-open">
+                                        <div class="science-resource-cell science-resource-cell-disclosure">
                                             <div class="science-resource-cell-head">
-                                                <span class="science-resource-label">Representative Paper</span>
+                                                <span class="science-resource-label">Representative Papers</span>
+                                                <button
+                                                    class="science-disclosure-toggle"
+                                                    type="button"
+                                                    aria-expanded="false"
+                                                    aria-controls="dynamics-works"
+                                                    data-collapsed-label="Show"
+                                                    data-expanded-label="Hide"
+                                                >
+                                                    <span class="science-disclosure-label">Show</span>
+                                                    <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                                                </button>
                                             </div>
-                                            <div class="science-disclosure-panel" id="efficiency-works">
+                                            <div class="science-disclosure-panel" id="dynamics-works" hidden>
                                                 <div class="research-paper-list">
+                                                    <article class="research-paper-card">
+                                                        <h5 class="research-paper-title">
+                                                            <a href="https://arxiv.org/abs/2602.06208" target="_blank" rel="noopener noreferrer">
+                                                                Emergent Low-Rank Training Dynamics in MLPs with Smooth Activations
+                                                            </a>
+                                                        </h5>
+                                                        <p class="research-paper-meta"><span class="research-paper-authors">Alec S. Xu, Can Yaras, Matthew Asato, Qing Qu, Laura Balzano.</span><span class="research-paper-venue-inline">NeurIPS'26</span></p>
+                                                    </article>
+                                                    <article class="research-paper-card">
+                                                        <h5 class="research-paper-title">
+                                                            <a href="https://arxiv.org/abs/2503.19859" target="_blank" rel="noopener noreferrer">
+                                                                An Overview of Low-Rank Structures in the Training and Adaptation of Large Models
+                                                            </a>
+                                                        </h5>
+                                                        <p class="research-paper-meta"><span class="research-paper-authors">Laura Balzano, Tianjiao Ding, Benjamin D. Haeffele, Soo Min Kwon, Qing Qu, Peng Wang, Zhangyang Wang, Can Yaras.</span><span class="research-paper-venue-inline">IEEE SPM 2026</span></p>
+                                                    </article>
                                                     <article class="research-paper-card has-award">
                                                         <h5 class="research-paper-title">
                                                             <a href="https://arxiv.org/abs/2406.04112" target="_blank" rel="noopener noreferrer">
@@ -207,27 +307,207 @@
                                     </div>
                                 </div>
                             </article>
-
-
                         </div>
                     </div>
                 </div>
 
-                <!-- Thrust II: AI for Science -->
+                <!-- AI for Science and Healthcare -->
                 <div class="research-panel" id="research-panel-1" role="tabpanel" aria-labelledby="research-tab-1" data-panel="1" hidden>
                     <div class="panel-content standalone">
-                        <p class="panel-intro">We develop domain-aware AI methods that accelerate scientific discovery.</p>
+                        <p class="panel-intro">Building on the priors that diffusion models learn and the structured representations of deep networks, we develop principled methods for high-dimensional inverse problems and decision making in science and healthcare.</p>
                         <div class="science-thrust-grid">
                             <article class="science-thrust-card">
-                                <h4 class="science-thrust-title">Inverse Problems</h4>
-                                <p class="science-thrust-text">We design stable reconstruction and generative methods under noise, model mismatch, and uncertainty in sensing systems.</p>
-                                <!-- <p class="science-thrust-links">Curated reading list and other resources coming soon.</p> -->
+                                <div class="science-thrust-head">
+                                    <figure class="science-thrust-figure">
+                                        <img src="fig/research/physical-systems.jpg" alt="Ground truth and our reconstructions for fluid dynamics, weather forecasting, and atmospheric states" width="1252" height="448" loading="lazy">
+                                    </figure>
+                                    <div class="science-thrust-body">
+                                        <h4 class="science-thrust-title">Physical Systems &amp; PDEs</h4>
+                                        <p class="science-thrust-question">Recovering the state of a complex system from sparse observations.</p>
+                                    </div>
+                                </div>
+                                <p class="science-thrust-text">Weather forecasting, climate reanalysis, and subsurface characterization all require reconstructing high-dimensional states from observations that cover only a tiny fraction of the domain. We learn the physics as diffusion priors and enforce consistency with the measurements through guided sampling. <a href="https://arxiv.org/abs/2501.16642" target="_blank" rel="noopener noreferrer">FlowDAS</a> learns stochastic dynamics directly from data and assimilates streaming measurements. <a href="https://arxiv.org/abs/2605.14285" target="_blank" rel="noopener noreferrer">ForcingDAS</a> uses a single trained model for both real-time weather estimation and retrospective atmospheric reanalysis. <a href="https://arxiv.org/abs/2610.04624" target="_blank" rel="noopener noreferrer">FunBCS</a> recovers sharp subsurface boundaries from only 3% of grid locations.</p>
+                                <div class="science-resource-group">
+                                    <div class="science-resource-cells">
+                                        <div class="science-resource-cell science-resource-cell-disclosure">
+                                            <div class="science-resource-cell-head">
+                                                <span class="science-resource-label">Representative Papers</span>
+                                                <button
+                                                    class="science-disclosure-toggle"
+                                                    type="button"
+                                                    aria-expanded="false"
+                                                    aria-controls="physical-systems-works"
+                                                    data-collapsed-label="Show"
+                                                    data-expanded-label="Hide"
+                                                >
+                                                    <span class="science-disclosure-label">Show</span>
+                                                    <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                                                </button>
+                                            </div>
+                                            <div class="science-disclosure-panel" id="physical-systems-works" hidden>
+                                                <div class="research-paper-list">
+                                                    <article class="research-paper-card">
+                                                        <h5 class="research-paper-title">
+                                                            <a href="https://arxiv.org/abs/2610.04624" target="_blank" rel="noopener noreferrer">
+                                                                Backward-Consistent Diffusion Sampling for Sparsely Observed PDE Inverse Problems
+                                                            </a>
+                                                        </h5>
+                                                        <p class="research-paper-meta"><span class="research-paper-authors">Yida Pan, Muhammad H. Ashiq, Chanyong Jung, Yixuan Jia, Jonah M. Miller, Qing Qu, Ismail Alkhouri.</span><span class="research-paper-venue-inline">arXiv 2026</span></p>
+                                                    </article>
+                                                    <article class="research-paper-card">
+                                                        <h5 class="research-paper-title">
+                                                            <a href="https://arxiv.org/abs/2605.14285" target="_blank" rel="noopener noreferrer">
+                                                                ForcingDAS: Unified and Robust Data Assimilation via Diffusion Forcing
+                                                            </a>
+                                                        </h5>
+                                                        <p class="research-paper-meta"><span class="research-paper-authors">Yixuan Jia, Siyi Chen, Yida Pan, Xiao Li, Lianghe Shi, Chanyong Jung, Haijie Yuan, Ismail Alkhouri, Yue Cynthia Wu, Saiprasad Ravishankar, Jeffrey A. Fessler, Qing Qu.</span><span class="research-paper-venue-inline">arXiv 2026</span></p>
+                                                    </article>
+                                                    <article class="research-paper-card">
+                                                        <h5 class="research-paper-title">
+                                                            <a href="https://arxiv.org/abs/2501.16642" target="_blank" rel="noopener noreferrer">
+                                                                FlowDAS: A Stochastic Interpolant-based Framework for Data Assimilation
+                                                            </a>
+                                                        </h5>
+                                                        <p class="research-paper-meta"><span class="research-paper-authors">Siyi Chen*, Yixuan Jia*, Qing Qu, He Sun, Jeffrey A. Fessler.</span><span class="research-paper-venue-inline">NeurIPS'25</span></p>
+                                                    </article>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
                             </article>
-                            <!-- <article class="science-thrust-card">
-                                <h4 class="science-thrust-title">Physics-Guided Learning</h4>
-                                <p class="science-thrust-text">We integrate mechanistic priors, simulators, and structure-aware objectives into modern ML pipelines for robust and data-efficient scientific solutions.</p>
-                                <p class="science-thrust-links">Curated reading list and other resources coming soon.</p>
-                            </article> -->
+                            <article class="science-thrust-card">
+                                <div class="science-thrust-head">
+                                    <figure class="science-thrust-figure">
+                                        <img src="fig/research/sensing-materials.jpg" alt="Chip-scale spectrometer device, sensor chip next to a coin, and a reconstructed spectrum matching the ground truth" width="1252" height="448" loading="lazy">
+                                    </figure>
+                                    <div class="science-thrust-body">
+                                        <h4 class="science-thrust-title">Sensing &amp; Material Discovery</h4>
+                                        <p class="science-thrust-question">Laboratory-grade measurements from low-cost hardware, and real-time insight into how materials form.</p>
+                                    </div>
+                                </div>
+                                <p class="science-thrust-text">Shrinking a sensor makes reconstruction severely underdetermined, and monitoring material growth requires decoding fast, noisy diffraction streams as they arrive. With device and materials groups at Michigan, we developed sim-to-real reconstruction for chip-scale spectrometers that recovers full spectra from just 16 on-chip detectors. We also build spatiotemporal models that analyze and forecast electron diffraction (RHEED) patterns during semiconductor growth and track sub-nanometer strain relaxation in real time, a step toward closed-loop control of materials synthesis.</p>
+                                <div class="science-resource-group">
+                                    <div class="science-resource-cells">
+                                        <div class="science-resource-cell science-resource-cell-disclosure">
+                                            <div class="science-resource-cell-head">
+                                                <span class="science-resource-label">Representative Papers</span>
+                                                <button
+                                                    class="science-disclosure-toggle"
+                                                    type="button"
+                                                    aria-expanded="false"
+                                                    aria-controls="sensing-materials-works"
+                                                    data-collapsed-label="Show"
+                                                    data-expanded-label="Hide"
+                                                >
+                                                    <span class="science-disclosure-label">Show</span>
+                                                    <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                                                </button>
+                                            </div>
+                                            <div class="science-disclosure-panel" id="sensing-materials-works" hidden>
+                                                <div class="research-paper-list">
+                                                    <article class="research-paper-card">
+                                                        <h5 class="research-paper-title">
+                                                            <a href="https://doi.org/10.1002/aisy.70628" target="_blank" rel="noopener noreferrer">
+                                                                Deep Learning Assisted Prediction of Reflection High-Energy Electron Diffraction Patterns During Heteroepitaxy
+                                                            </a>
+                                                        </h5>
+                                                        <p class="research-paper-meta"><span class="research-paper-authors">Peisen Gao, Md Mehedi Hasan Tanim, Weinuo Wang, Graham Baker, Jiayu Chen, Ziyi Wang, Jiangnan Liu, Yucheng Wei, Danhao Wang, Qing Qu, Zetian Mi.</span><span class="research-paper-venue-inline">Advanced Intelligent Systems 2026</span></p>
+                                                    </article>
+                                                    <article class="research-paper-card">
+                                                        <h5 class="research-paper-title">
+                                                            <a href="https://pubs.acs.org/nalefd/article-abstract/26/31/10264/5236732/AI-Assisted-Real-Time-Tracking-of-Subnanometer?redirectedFrom=fulltext" target="_blank" rel="noopener noreferrer">
+                                                                AI-Assisted Real-Time Tracking of Subnanometer Strain Relaxation during Heteroepitaxy
+                                                            </a>
+                                                        </h5>
+                                                        <p class="research-paper-meta"><span class="research-paper-authors">Jiayu Chen, Danhao Wang, Md Mehedi Hasan Tanim, Yuyang Chen, Ziyi Wang, Peisen Gao, Yucheng Wei, Tianju Wang, Elena Sung, Graham Baker, Jiangnan Liu, Qing Qu, Kai Sun, Zetian Mi.</span><span class="research-paper-venue-inline">Nano Letters 2026</span></p>
+                                                    </article>
+                                                    <article class="research-paper-card">
+                                                        <h5 class="research-paper-title">
+                                                            <a href="https://pubs.aip.org/aip/aml/article/2/3/036106/3309142/Sim2Real-in-reconstructive-spectroscopy-Deep" target="_blank" rel="noopener noreferrer">
+                                                                Sim2Real in Reconstructive Spectroscopy: Deep Learning with Augmented Device-Informed Data Simulation
+                                                            </a>
+                                                        </h5>
+                                                        <p class="research-paper-meta"><span class="research-paper-authors">Jiyi Chen*, Pengyu Li*, Yutong Wang, Pei-Cheng Ku, Qing Qu.</span><span class="research-paper-venue-inline">APL Machine Learning 2024</span></p>
+                                                    </article>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+                            <article class="science-thrust-card">
+                                <div class="science-thrust-head">
+                                    <figure class="science-thrust-figure">
+                                        <img src="fig/research/medical-imaging.jpg" alt="Axial, coronal, and sagittal CT slices comparing the ground truth with our reconstructions" width="1252" height="448" loading="lazy">
+                                    </figure>
+                                    <div class="science-thrust-body">
+                                        <h4 class="science-thrust-title">Healthcare &amp; Medical Imaging</h4>
+                                        <p class="science-thrust-question">Faster MRI and lower-dose CT through generative priors.</p>
+                                    </div>
+                                </div>
+                                <p class="science-thrust-text">Diffusion priors can reconstruct diagnostic images from heavily undersampled, noisy measurements, but they are often too slow and memory-intensive for clinical use. <a href="https://openreview.net/forum?id=j8hdRqOUhN" target="_blank" rel="noopener noreferrer">ReSample</a> was one of the first methods to solve linear and nonlinear inverse problems with diffusion priors in latent space, which significantly reduces memory cost. <a href="https://arxiv.org/abs/2403.06054" target="_blank" rel="noopener noreferrer">DCDP</a> speeds up sampling by decoupling it from data consistency, and <a href="https://arxiv.org/abs/2410.04479" target="_blank" rel="noopener noreferrer">SITCOM</a> further reduces the number of sampling steps. We also use diffusion priors for purification to make MRI reconstruction more robust.</p>
+                                <div class="science-resource-group">
+                                    <div class="science-resource-cells">
+                                        <div class="science-resource-cell science-resource-cell-disclosure">
+                                            <div class="science-resource-cell-head">
+                                                <span class="science-resource-label">Representative Papers</span>
+                                                <button
+                                                    class="science-disclosure-toggle"
+                                                    type="button"
+                                                    aria-expanded="false"
+                                                    aria-controls="medical-imaging-works"
+                                                    data-collapsed-label="Show"
+                                                    data-expanded-label="Hide"
+                                                >
+                                                    <span class="science-disclosure-label">Show</span>
+                                                    <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                                                </button>
+                                            </div>
+                                            <div class="science-disclosure-panel" id="medical-imaging-works" hidden>
+                                                <div class="research-paper-list">
+                                                    <article class="research-paper-card">
+                                                        <h5 class="research-paper-title">
+                                                            <a href="https://arxiv.org/abs/2403.06054" target="_blank" rel="noopener noreferrer">
+                                                                DCDP: Decoupled Data Consistency with Diffusion Purification for Image Restoration
+                                                            </a>
+                                                        </h5>
+                                                        <p class="research-paper-meta"><span class="research-paper-authors">Xiang Li, Soo Min Kwon, Shijun Liang, Ismail R. Alkhouri, Saiprasad Ravishankar, Qing Qu.</span><span class="research-paper-venue-inline">ICCP'26</span></p>
+                                                    </article>
+                                                    <article class="research-paper-card">
+                                                        <h5 class="research-paper-title">
+                                                            <a href="https://arxiv.org/abs/2410.04479" target="_blank" rel="noopener noreferrer">
+                                                                SITCOM: Step-wise Triple-Consistent Diffusion Sampling for Inverse Problems
+                                                            </a>
+                                                        </h5>
+                                                        <p class="research-paper-meta"><span class="research-paper-authors">Ismail Alkhouri, Shijun Liang, Cheng-Han Huang, Jimmy Dai, Qing Qu, Saiprasad Ravishankar, Rongrong Wang.</span><span class="research-paper-venue-inline">ICML'25</span></p>
+                                                    </article>
+                                                    <article class="research-paper-card">
+                                                        <h5 class="research-paper-title">
+                                                            <a href="https://arxiv.org/abs/2309.05794" target="_blank" rel="noopener noreferrer">
+                                                                Robust Physics-based Deep MRI Reconstruction Via Diffusion Purification
+                                                            </a>
+                                                        </h5>
+                                                        <p class="research-paper-meta"><span class="research-paper-authors">Ismail Alkhouri*, Shijun Liang*, Rongrong Wang, Qing Qu, Saiprasad Ravishankar.</span><span class="research-paper-venue-inline">IEEE TNNLS 2025</span></p>
+                                                    </article>
+                                                    <article class="research-paper-card has-award">
+                                                        <h5 class="research-paper-title">
+                                                            <a href="https://openreview.net/forum?id=j8hdRqOUhN" target="_blank" rel="noopener noreferrer">
+                                                                Solving Inverse Problems with Latent Diffusion Models via Hard Data Consistency
+                                                            </a>
+                                                        </h5>
+                                                        <p class="research-paper-meta"><span class="research-paper-authors">Bowen Song*, Soo Min Kwon*, Zecheng Zhang, Xinyu Hu, Qing Qu, Liyue Shen.</span><span class="research-paper-venue-inline">ICLR'24</span></p>
+                                                        <div class="research-paper-award">
+                                                            <i class="fas fa-award"></i>
+                                                            <span>Spotlight Presentation (top 5%)</span>
+                                                        </div>
+                                                    </article>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
                         </div>
                     </div>
                 </div>
