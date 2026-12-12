@@ -1191,6 +1191,184 @@ function initializeNewsShowMore() {
 
 document.addEventListener('DOMContentLoaded', initializeNewsShowMore);
 
+/* ===== X posts next to Recent News (collected by .github/workflows/x-feed.yml) ===== */
+function createXLink(url, className, ...children) {
+    const link = document.createElement('a');
+    // Feed content comes from X, so only ever link to https addresses.
+    if (/^https:\/\//.test(url)) link.href = url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    if (className) link.className = className;
+    link.append(...children);
+    return link;
+}
+
+function createXImage(src, alt, className) {
+    const image = document.createElement('img');
+    image.src = src;
+    image.alt = alt;
+    image.className = className;
+    image.loading = 'lazy';
+    image.referrerPolicy = 'no-referrer';
+    // An avatar changed on X breaks the stored address until the next profile refresh.
+    image.addEventListener('error', () => image.removeAttribute('src'), { once: true });
+    return image;
+}
+
+// The text, X Article and media of one post, as nodes to append.
+function createXPostBody(post, postUrl) {
+    const nodes = [];
+    if (post.text.length) {
+        const text = document.createElement('p');
+        text.className = 'x-post-text';
+        text.dir = 'auto';
+        post.text.forEach(part => {
+            text.append(typeof part === 'string' ? part : createXLink(part.url, '', part.text));
+        });
+        nodes.push(text);
+    }
+
+    // A post that publishes an X Article: show the Article's title and opening lines.
+    if (post.article) {
+        const label = document.createElement('span');
+        label.className = 'x-post-article-label';
+        label.textContent = 'Article';
+        const title = document.createElement('strong');
+        title.className = 'x-post-article-title';
+        title.textContent = post.article.title;
+        const card = createXLink(postUrl, 'x-post-article', label, title);
+        if (post.article.preview) {
+            const preview = document.createElement('span');
+            preview.className = 'x-post-article-preview';
+            preview.textContent = post.article.preview;
+            card.append(preview);
+        }
+        nodes.push(card);
+    }
+
+    if (post.media.length) {
+        const media = document.createElement('div');
+        media.className = post.media.length > 1 ? 'x-post-media x-post-media-grid' : 'x-post-media';
+        post.media.forEach(item => {
+            const isPhoto = item.type === 'photo';
+            const image = createXImage(item.image, item.alt || (isPhoto ? 'Photo in this post' : 'Video in this post'), '');
+            if (item.width && item.height) {
+                image.width = item.width;
+                image.height = item.height;
+            }
+            media.append(createXLink(postUrl, isPhoto ? '' : 'x-post-video', image));
+        });
+        nodes.push(media);
+    }
+    return nodes;
+}
+
+function createXPost(post, account, reposter) {
+    const profileUrl = `https://x.com/${account.username}`;
+    const postUrl = `${profileUrl}/status/${post.id}`;
+
+    const article = document.createElement('article');
+    article.className = 'x-post';
+
+    if (reposter) {
+        const icon = document.createElement('i');
+        icon.className = 'fas fa-retweet';
+        icon.setAttribute('aria-hidden', 'true');
+        const repost = document.createElement('div');
+        repost.className = 'x-post-repost';
+        repost.append(icon, ' ', createXLink(`https://x.com/${reposter.username}`, '', reposter.name), ' reposted');
+        article.append(repost);
+    }
+
+    const author = document.createElement('div');
+    author.className = 'x-post-author';
+    const name = document.createElement('span');
+    name.className = 'x-post-name';
+    name.textContent = account.name;
+    const username = document.createElement('span');
+    username.className = 'x-post-username';
+    username.textContent = `@${account.username}`;
+    author.append(createXLink(profileUrl, 'x-post-profile', createXImage(account.avatar, '', 'x-post-avatar'), name, username));
+    article.append(author, ...createXPostBody(post, postUrl));
+
+    // A thread (a long text split into replies to oneself): the later posts, folded.
+    if (post.thread && post.thread.length) {
+        const thread = document.createElement('div');
+        thread.className = 'x-post-thread';
+        thread.id = `x-thread-${post.id}`;
+        thread.hidden = true;
+        post.thread.forEach(item => {
+            const part = document.createElement('div');
+            part.className = 'x-post-thread-part';
+            part.append(...createXPostBody(item, `${profileUrl}/status/${item.id}`));
+            thread.append(part);
+        });
+
+        const more = post.thread.length === 1 ? '1 more post' : `${post.thread.length} more posts`;
+        const label = document.createElement('span');
+        label.textContent = `Show thread (${more})`;
+        const icon = document.createElement('i');
+        icon.className = 'fas fa-chevron-down';
+        icon.setAttribute('aria-hidden', 'true');
+        const toggle = document.createElement('button');
+        toggle.type = 'button';
+        toggle.className = 'x-post-thread-toggle';
+        toggle.setAttribute('aria-controls', thread.id);
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.append(label, icon);
+        toggle.addEventListener('click', () => {
+            thread.hidden = !thread.hidden;
+            toggle.setAttribute('aria-expanded', String(!thread.hidden));
+            label.textContent = thread.hidden ? `Show thread (${more})` : 'Hide thread';
+        });
+        article.append(toggle, thread);
+    }
+
+    const footer = document.createElement('div');
+    footer.className = 'x-post-footer';
+    const time = document.createElement('time');
+    time.dateTime = post.created_at;
+    time.textContent = new Date(post.created_at).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })
+        + (post.edited ? ' (edited)' : '');
+    footer.append(createXLink(postUrl, '', time), createXLink(postUrl, 'x-post-view', 'View on X'));
+    article.append(footer);
+
+    // X asks that the space around a post also opens it.
+    article.addEventListener('click', event => {
+        if (event.target.closest('a, button') || String(window.getSelection())) return;
+        window.open(postUrl, '_blank', 'noopener');
+    });
+    return article;
+}
+
+async function initializeXFeed() {
+    const panel = document.getElementById('x-feed');
+    if (!panel) return;
+
+    try {
+        const response = await fetch(panel.dataset.feed);
+        if (!response.ok) return;
+        const feed = await response.json();
+
+        const accounts = new Map(Object.values(feed.accounts).map(account => [account.id, account]));
+        // A post reposted from outside the lab carries its author's profile itself.
+        const authorOf = post => accounts.get(post.author_id) || post.author;
+        const posts = feed.posts
+            .filter(authorOf)
+            .map(post => createXPost(post, authorOf(post), accounts.get(post.reposted_by)));
+        if (!posts.length) return;
+
+        panel.querySelector('.x-feed-posts').replaceChildren(...posts);
+        panel.hidden = false;
+        panel.closest('.news').classList.add('has-x-feed');
+    } catch (error) {
+        // Without the feed the panel stays hidden and the news keeps its full width.
+        console.warn('X posts could not be loaded:', error);
+    }
+}
+
+document.addEventListener('DOMContentLoaded', initializeXFeed);
+
 (function() {
     const canvas = document.getElementById('particles-canvas');
     if (!canvas) return;
