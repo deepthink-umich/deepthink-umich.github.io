@@ -71,7 +71,8 @@ def x_get(path, **params):
 
 
 POST_FIELDS = {
-    "tweet.fields": "created_at,entities,attachments,note_tweet,author_id,referenced_tweets,article",
+    "tweet.fields": "created_at,entities,attachments,note_tweet,author_id,referenced_tweets,article,"
+                    "conversation_id,in_reply_to_user_id",
     "expansions": "attachments.media_keys",
     "media.fields": "type,url,preview_image_url,alt_text,width,height",
 }
@@ -164,10 +165,13 @@ def simplify(response):
         references = post.get("referenced_tweets", [])
         reposted = [r["id"] for r in references if r["type"] == "retweeted"]
         if not reposted:
-            # Replies are not shown. exclude=replies still returns replies to oneself, such as
-            # the later posts of a thread, so they are dropped here: the thread's first post stays.
             if not any(r["type"] == "replied_to" for r in references):
                 records.append(record_of(post, media_by_key))
+            elif post.get("in_reply_to_user_id") == post["author_id"] and post.get("conversation_id"):
+                # A reply to oneself continues a thread, often a long text split over several
+                # posts (exclude=replies still returns these). It is shown inside the thread's
+                # first post. Replies to others are not shown.
+                records.append({**record_of(post, media_by_key), "thread_of": post["conversation_id"]})
             continue
         original = posts_by_id.get(reposted[0])
         if not original:  # deleted, or from a protected account
@@ -224,13 +228,16 @@ def read_accounts(config, today):
 
 
 def review_text(post):
-    words = "".join(part if isinstance(part, str) else part["text"] for part in post["text"])
-    kinds = [item["type"] for item in post["media"]]
-    if kinds:
-        words += f"\n[Attached: {', '.join(kinds)}]"
-    if post.get("article"):
-        words += f"\n[X Article: {post['article']['title']}]\n{post['article']['preview']}"
-    return words
+    texts = []
+    for item in [post] + post.get("thread", []):
+        words = "".join(part if isinstance(part, str) else part["text"] for part in item["text"])
+        kinds = [media["type"] for media in item["media"]]
+        if kinds:
+            words += f"\n[Attached: {', '.join(kinds)}]"
+        if item.get("article"):
+            words += f"\n[X Article: {item['article']['title']}]\n{item['article']['preview']}"
+        texts.append(words)
+    return "\n\n[The author's next post in this thread]\n".join(texts)
 
 
 def review_posts(posts, accounts):
@@ -295,6 +302,14 @@ def newest_first(posts):
     return sorted(posts, key=sort_key, reverse=True)
 
 
+def look_up(ids, fields):
+    """Read posts by id, 100 per request (the API's limit)."""
+    records = []
+    for start in range(0, len(ids), 100):
+        records += simplify(x_get("tweets", ids=",".join(ids[start:start + 100]), **fields))
+    return records
+
+
 def main(accounts_path, previous_path, output_path):
     with open(accounts_path, encoding="utf-8") as file:
         config = json.load(file)
@@ -326,10 +341,9 @@ def main(accounts_path, previous_path, output_path):
     # 2 and 3. Re-check the posts already collected, then read the new ones.
     known = previous.get("posts", []) + previous.get("pending", [])
     post_ids = [p["id"] for p in known if p["author_id"] in accounts]
+    post_ids += [t["id"] for p in known if p["author_id"] in accounts for t in p.get("thread", [])]
     repost_ids = [p["repost_id"] for p in known if p.get("reposted_by") in accounts]
-    posts = simplify(x_get("tweets", ids=",".join(post_ids), **POST_FIELDS)) if post_ids else []
-    if repost_ids:
-        posts += simplify(x_get("tweets", ids=",".join(repost_ids), **REPOST_FIELDS))
+    posts = look_up(post_ids, POST_FIELDS) + look_up(repost_ids, REPOST_FIELDS)
     for user_id, profile in accounts.items():
         is_lab = user_id in lab_ids
         params = {"max_results": FIRST_RUN_POSTS, **(REPOST_FIELDS if is_lab else POST_FIELDS),
@@ -342,9 +356,12 @@ def main(accounts_path, previous_path, output_path):
             profile["since_id"] = response["meta"]["newest_id"]
 
     # 4. One record per post: the newest version of an edited post, keeping any repost by the lab.
-    merged = {}
+    merged, thread_posts = {}, {}
     for post in sorted(posts, key=lambda p: int(p["id"])):
         if hidden & {post["id"], post["original_id"], post.get("repost_id")}:
+            continue
+        if "thread_of" in post:
+            thread_posts[post["original_id"]] = post
             continue
         earlier = merged.get(post["original_id"], {})
         if "repost_id" in earlier and int(earlier["repost_id"]) > int(post.get("repost_id", 0)):
@@ -352,13 +369,23 @@ def main(accounts_path, previous_path, output_path):
         if post["author_id"] in accounts:
             post.pop("author", None)  # the website takes the profile from "accounts"
         merged[post["original_id"]] = post
+    # The later posts of a thread go, in order, into the thread's first post.
+    for part in sorted(thread_posts.values(), key=lambda p: int(p["original_id"])):
+        first = merged.get(part["thread_of"])
+        if first and first["author_id"] == part["author_id"]:
+            keep = ("id", "original_id", "edited", "text", "media", "article")
+            first.setdefault("thread", []).append({k: part[k] for k in keep if k in part})
 
     # 5. Show posts by or reposted by the lab, and posts approved before; review the rest.
-    approved = {p["original_id"] for p in previous.get("posts", [])}
+    # A thread approved before is reviewed again, as a whole, when a post is added to it.
+    approved = {p["original_id"]: {t["original_id"] for t in p.get("thread", [])}
+                for p in previous.get("posts", [])}
     shown, waiting = [], []
     for post in newest_first(merged.values()):
         trusted = post["author_id"] in lab_ids or post.get("reposted_by") in lab_ids
-        (shown if trusted or post["original_id"] in approved else waiting).append(post)
+        thread = {t["original_id"] for t in post.get("thread", [])}
+        seen = post["original_id"] in approved and thread <= approved[post["original_id"]]
+        (shown if trusted or seen else waiting).append(post)
     decisions = review_posts(waiting, accounts)
     shown += [p for p in waiting if decisions.get(p["id"])]
     pending = [p for p in waiting if p["id"] not in decisions]
@@ -370,7 +397,9 @@ def main(accounts_path, previous_path, output_path):
         "posts": newest_first(shown)[:MAX_SHOWN],
         # Only ids: posts.json is public, and unreviewed posts may turn out to be personal.
         # They are read again from X on the next run.
-        "pending": [{"id": p["id"], "author_id": p["author_id"]} for p in pending[:MAX_PENDING]],
+        "pending": [{"id": p["id"], "author_id": p["author_id"],
+                     **({"thread": [{"id": t["id"]} for t in p["thread"]]} if p.get("thread") else {})}
+                    for p in pending[:MAX_PENDING]],
     }
     with open(output_path, "w", encoding="utf-8") as file:
         json.dump(output, file, ensure_ascii=False, indent=1)

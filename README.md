@@ -21,8 +21,9 @@ Windows/Linux or `Cmd+Shift+R` on macOS.
 ## X Posts on the Homepage
 
 The "Latest on X" panel next to Recent News shows recent posts from the lab account and
-from lab members. Replies are left out. The lab account's reposts are kept; members'
-reposts are not. Members' own posts are reviewed by Claude before they appear. A member's
+from lab members. Replies are left out, except replies to oneself that continue a thread
+(a long text split over several posts): those are folded under the thread's first post.
+The lab account's reposts are kept; members' reposts are not. Members' own posts are reviewed by Claude before they appear. A member's
 post that the lab account reposted appears once, marked as reposted by the lab, without
 review.
 
@@ -42,7 +43,8 @@ review.
 - **Review:** each new post from an account not in `lab_accounts` is sent once to Claude
   (`claude-opus-5-5`, prompt in `scripts/fetch_x_feed.py`). It keeps research news,
   career news, and interesting research commentary, and drops personal posts and short
-  reactions. Its decision and reason for each post are printed in the action's log.
+  reactions. A thread is reviewed as a whole, and again when a post is added to it.
+  Its decision and reason for each post are printed in the action's log.
   Posts it has not reviewed yet are kept aside and are not shown.
 - **Hide one post:** add its ID (the number at the end of the post's URL) to
   `hidden_posts` and push. The action runs right away.
