@@ -30,7 +30,7 @@ import urllib.request
 X_API = "https://api.x.com/2/"
 MAX_SHOWN = 20             # posts shown on the site, over all accounts
 MAX_PENDING = 50           # posts kept (by id only) while they wait for a review
-FIRST_RUN_POSTS = 10       # posts read for a newly added account
+FIRST_RUN_POSTS = 20       # posts read for a newly added account, replies included
 ACCOUNT_MAX_AGE_DAYS = 30  # how long the account list, names and avatars are reused
 MAX_REVIEWS_PER_RUN = 40   # the rest wait for the next run
 
@@ -71,7 +71,7 @@ def x_get(path, **params):
 
 
 POST_FIELDS = {
-    "tweet.fields": "created_at,entities,attachments,note_tweet,author_id,referenced_tweets",
+    "tweet.fields": "created_at,entities,attachments,note_tweet,author_id,referenced_tweets,article",
     "expansions": "attachments.media_keys",
     "media.fields": "type,url,preview_image_url,alt_text,width,height",
 }
@@ -84,14 +84,17 @@ REPOST_FIELDS = {
 }
 
 
-def split_text(text, entities, has_media):
+def split_text(text, entities, has_media, has_article=False):
     """Split post text into plain strings and {text, url} links."""
     links = {}
     for item in entities.get("urls", []):
         display = item.get("display_url", item["url"])
         # X appends a link to the attached photo or video; the media itself is shown instead.
         is_media = display.startswith(("pic.x.com/", "pic.twitter.com/"))
-        links[item["url"]] = None if is_media and has_media else {"text": display, "url": item["url"]}
+        # A post that publishes an X Article links to it; the Article's title is shown instead.
+        is_article = display.startswith("x.com/i/article/")
+        hide = (is_media and has_media) or (is_article and has_article)
+        links[item["url"]] = None if hide else {"text": display, "url": item["url"]}
 
     names = {m["username"].lower() for m in entities.get("mentions", [])}
     tags = {t["tag"].lower() for t in entities.get("hashtags", [])}
@@ -131,15 +134,22 @@ def record_of(post, media_by_key):
             })
     full = post.get("note_tweet") or post  # long posts keep their full text in note_tweet
     versions = post.get("edit_history_tweet_ids", [post["id"]])
-    return {
+    article = post.get("article") or {}
+    record = {
         "id": post["id"],
         "original_id": versions[0],
         "edited": len(versions) > 1,
         "author_id": post["author_id"],
         "created_at": post["created_at"],
-        "text": split_text(full["text"], full.get("entities", {}), bool(media)),
+        "text": split_text(full["text"], full.get("entities", {}), bool(media), bool(article.get("title"))),
         "media": media,
     }
+    if article.get("title"):
+        preview = " ".join(str(article.get("preview_text") or article.get("plain_text") or "").split())
+        if len(preview) > 220:
+            preview = preview[:220].rsplit(" ", 1)[0] + "\u2026"
+        record["article"] = {"title": article["title"], "preview": preview}
+    return record
 
 
 def simplify(response):
@@ -151,9 +161,13 @@ def simplify(response):
     users_by_id = {u["id"]: u for u in includes.get("users", [])}
     records = []
     for post in response.get("data", []):
-        reposted = [r["id"] for r in post.get("referenced_tweets", []) if r["type"] == "retweeted"]
+        references = post.get("referenced_tweets", [])
+        reposted = [r["id"] for r in references if r["type"] == "retweeted"]
         if not reposted:
-            records.append(record_of(post, media_by_key))
+            # Replies are not shown. exclude=replies still returns replies to oneself, such as
+            # the later posts of a thread, so they are dropped here: the thread's first post stays.
+            if not any(r["type"] == "replied_to" for r in references):
+                records.append(record_of(post, media_by_key))
             continue
         original = posts_by_id.get(reposted[0])
         if not original:  # deleted, or from a protected account
@@ -214,6 +228,8 @@ def review_text(post):
     kinds = [item["type"] for item in post["media"]]
     if kinds:
         words += f"\n[Attached: {', '.join(kinds)}]"
+    if post.get("article"):
+        words += f"\n[X Article: {post['article']['title']}]\n{post['article']['preview']}"
     return words
 
 
