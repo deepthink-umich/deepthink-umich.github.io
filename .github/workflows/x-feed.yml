@@ -1,0 +1,73 @@
+# Collects recent X posts from the accounts in x-accounts.json for the homepage, and has
+# Claude review members' posts before they are shown. The result is published as
+# posts.json on the x-feed branch, never on main.
+# Setup and maintenance notes are in README.md.
+name: Sync X posts
+
+on:
+  schedule:
+    - cron: '17 13 * * *'  # daily, 8:17 am in Ann Arbor (EST)
+  workflow_dispatch:
+    inputs:
+      refresh_accounts:
+        description: Re-read the X List and accounts now instead of waiting for the monthly refresh
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths:
+      - x-accounts.json
+      - scripts/fetch_x_feed.py
+      - .github/workflows/x-feed.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: x-feed
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Fetch posts and publish them to the x-feed branch
+        env:
+          X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          REFRESH_ACCOUNTS: ${{ inputs.refresh_accounts }}
+          GIT_AUTHOR_NAME: github-actions[bot]
+          GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+          GIT_COMMITTER_NAME: github-actions[bot]
+          GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+        run: |
+          if [ -z "$X_BEARER_TOKEN" ]; then
+            echo "::notice::The X_BEARER_TOKEN secret is not set, so nothing was synced."
+            exit 0
+          fi
+
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet anthropic==2.20.0
+
+          previous="$RUNNER_TEMP/previous.json"
+          posts="$RUNNER_TEMP/posts.json"
+          if [ -n "$(git ls-remote --heads origin x-feed)" ]; then
+            git fetch --depth 1 origin x-feed
+            git show FETCH_HEAD:posts.json > "$previous"
+          else
+            echo '{}' > "$previous"
+          fi
+
+          "$RUNNER_TEMP/venv/bin/python" scripts/fetch_x_feed.py x-accounts.json "$previous" "$posts"
+          if cmp -s "$previous" "$posts"; then
+            echo "No changes."
+            exit 0
+          fi
+
+          # A single parentless commit, so posts deleted on X do not stay in the history.
+          blob=$(git hash-object -w "$posts")
+          tree=$(printf '100644 blob %s\tposts.json\n' "$blob" | git mktree)
+          commit=$(git commit-tree "$tree" -m "Update X posts")
+          git push --force origin "$commit:refs/heads/x-feed"

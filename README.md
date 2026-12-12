@@ -17,3 +17,39 @@ Then open `http://localhost:8000`. Use another port if `8000` is unavailable.
 not appear locally because browsers cache stylesheets for faster loading. A hard
 refresh forces the browser to reload those files: use `Ctrl+Shift+R` on
 Windows/Linux or `Cmd+Shift+R` on macOS.
+
+## X Posts on the Homepage
+
+The "Latest on X" panel next to Recent News shows recent posts from the lab account and
+from lab members. Replies are left out. The lab account's reposts are kept; members'
+reposts are not. Members' own posts are reviewed by Claude before they appear. A member's
+post that the lab account reposted appears once, marked as reposted by the lab, without
+review.
+
+- **How it updates:** the `Sync X posts` GitHub Action (`.github/workflows/x-feed.yml`)
+  runs once a day. It reads the posts published since the previous run through the X API,
+  has Claude review them, and saves the result as `posts.json` on the `x-feed` branch.
+  Nothing is committed to `main`. The page reads that file directly, so changes appear
+  without a site rebuild.
+- **Who is followed** (`x-accounts.json`):
+  - `x_list`: the URL or ID of an X List. Add or remove members on X. The member list is
+    re-read once a month; to apply a change now, run the action by hand with
+    "Re-read the X List and accounts now" ticked.
+  - `accounts`: usernames (without `@`) followed in addition to the List.
+  - `lab_accounts`: accounts run by the lab. Their posts and reposts are shown without
+    review.
+  - Only add people who have agreed to have their posts shown on the lab website.
+- **Review:** each new post from an account not in `lab_accounts` is sent once to Claude
+  (`claude-opus-5-5`, prompt in `scripts/fetch_x_feed.py`). It keeps research news,
+  career news, and interesting research commentary, and drops personal posts and short
+  reactions. Its decision and reason for each post are printed in the action's log.
+  Posts it has not reviewed yet are kept aside and are not shown.
+- **Hide one post:** add its ID (the number at the end of the post's URL) to
+  `hidden_posts` and push. The action runs right away.
+- **Run it by hand:** Actions tab → `Sync X posts` → `Run workflow`.
+- **Keys:** two repository secrets (Settings → Secrets and variables → Actions):
+  `X_BEARER_TOKEN`, an X API bearer token, and `ANTHROPIC_API_KEY`, a Claude API key.
+  Without the X token the action does nothing and the panel stays hidden. Without the
+  Claude key only posts by or reposted by `lab_accounts` appear. Both APIs bill per use, so set a monthly
+  spending limit in the X Developer Console and in the Claude Console.
+- If the feed cannot be loaded, the panel is hidden and the news keeps its full width.
