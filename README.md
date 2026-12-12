@@ -55,3 +55,18 @@ review.
   Claude key only posts by or reposted by `lab_accounts` appear. Both APIs bill per use, so set a monthly
   spending limit in the X Developer Console and in the Claude Console.
 - If the feed cannot be loaded, the panel is hidden and the news keeps its full width.
+
+## LinkedIn Posts on the Homepage
+
+The "Latest on LinkedIn" panel below the X panel shows the posts listed in
+`linkedin-posts.txt`, newest first, using LinkedIn's own post embeds. LinkedIn does not let
+other sites read members' posts, so posts are added by hand:
+
+- **Add a post:** open it on LinkedIn, click `...` → `Copy link to post`, and paste the link
+  on a new line of `linkedin-posts.txt`. Only public posts can be shown; add members' posts
+  only with their agreement.
+- **Height:** an embed cannot tell the page how tall it is, so each one is 680 pixels high.
+  If a post is cut off or leaves empty space, put a height after its link, separated by a
+  space, such as `... 640`.
+- **Remove a post:** delete its line. With no posts listed, the panel is hidden.
+

@@ -1341,6 +1341,12 @@ function createXPost(post, account, reposter) {
     return article;
 }
 
+// Show a panel beside the news, which then makes room for it.
+function showSideFeed(panel) {
+    panel.hidden = false;
+    panel.closest('.news').classList.add('has-side-feeds');
+}
+
 async function initializeXFeed() {
     const panel = document.getElementById('x-feed');
     if (!panel) return;
@@ -1358,9 +1364,8 @@ async function initializeXFeed() {
             .map(post => createXPost(post, authorOf(post), accounts.get(post.reposted_by)));
         if (!posts.length) return;
 
-        panel.querySelector('.x-feed-posts').replaceChildren(...posts);
-        panel.hidden = false;
-        panel.closest('.news').classList.add('has-x-feed');
+        panel.querySelector('.side-feed-posts').replaceChildren(...posts);
+        showSideFeed(panel);
     } catch (error) {
         // Without the feed the panel stays hidden and the news keeps its full width.
         console.warn('X posts could not be loaded:', error);
@@ -1368,6 +1373,76 @@ async function initializeXFeed() {
 }
 
 document.addEventListener('DOMContentLoaded', initializeXFeed);
+
+/* ===== LinkedIn posts listed in linkedin-posts.txt, shown with LinkedIn's own embeds ===== */
+const LINKEDIN_MAX_POSTS = 10;
+const LINKEDIN_POST_HEIGHT = 680; // LinkedIn's embeds cannot report their height, so one is set
+
+// One line of linkedin-posts.txt: a post's link (or LinkedIn's embed code), then optionally
+// a height in pixels for a post that would otherwise be cut off or leave empty space.
+function parseLinkedInLine(line) {
+    let text = line.trim();
+    if (!text || text.startsWith('#')) return null;
+    try {
+        text = decodeURIComponent(text);
+    } catch (error) {
+        // Not URL-encoded: use the line as it is.
+    }
+    // .../feed/update/urn:li:activity:<id>, embed code, or .../posts/<name>_<words>-share-<id>-<code>
+    const match = text.match(/urn:li:(activity|share|ugcPost):(\d{15,})/) || text.match(/[-_](activity|share|ugcPost)-(\d{15,})/);
+    if (!match) return null;
+    const [, type, id] = match;
+    const height = text.match(/\s(\d{3,4})$/);
+    return {
+        urn: `urn:li:${type}:${id}`,
+        id,
+        height: height ? Math.min(Math.max(Number(height[1]), 200), 1600) : LINKEDIN_POST_HEIGHT,
+    };
+}
+
+// LinkedIn's post ids grow with time, so the larger id is the newer post.
+function compareLinkedInNewestFirst(a, b) {
+    if (a.id.length !== b.id.length) return b.id.length - a.id.length;
+    return a.id < b.id ? 1 : a.id > b.id ? -1 : 0;
+}
+
+function createLinkedInPost(entry) {
+    const frame = document.createElement('iframe');
+    frame.className = 'linkedin-post';
+    // collapsed=1: long text is folded behind "...more", which suits the narrow panel.
+    frame.src = `https://www.linkedin.com/embed/feed/update/${entry.urn}?collapsed=1`;
+    // Inline, because the mobile styles give every iframe height: auto.
+    frame.style.height = `${entry.height}px`;
+    frame.title = 'Post on LinkedIn';
+    frame.loading = 'lazy';
+    frame.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox');
+    return frame;
+}
+
+async function initializeLinkedInFeed() {
+    const panel = document.getElementById('linkedin-feed');
+    if (!panel) return;
+
+    try {
+        const response = await fetch(panel.dataset.feed);
+        if (!response.ok) return;
+        const seen = new Set();
+        const entries = (await response.text())
+            .split('\n')
+            .map(parseLinkedInLine)
+            .filter(entry => entry && !seen.has(entry.urn) && seen.add(entry.urn))
+            .sort(compareLinkedInNewestFirst)
+            .slice(0, LINKEDIN_MAX_POSTS);
+        if (!entries.length) return;
+
+        panel.querySelector('.side-feed-posts').replaceChildren(...entries.map(createLinkedInPost));
+        showSideFeed(panel);
+    } catch (error) {
+        console.warn('LinkedIn posts could not be loaded:', error);
+    }
+}
+
+document.addEventListener('DOMContentLoaded', initializeLinkedInFeed);
 
 (function() {
     const canvas = document.getElementById('particles-canvas');

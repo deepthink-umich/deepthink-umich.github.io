@@ -1229,15 +1229,27 @@
 
             </div>
 
-            <!-- X posts: filled in by initializeXFeed() in script.js, hidden while there are none -->
-            <aside class="x-feed" id="x-feed" aria-label="Recent posts on X" data-feed="https://raw.githubusercontent.com/deepthink-umich/deepthink-umich.github.io/x-feed/posts.json" hidden>
-                <div class="x-feed-header">
-                    <svg class="x-feed-logo" viewBox="0 0 24 24" role="img" aria-label="X"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-                    <h3 class="x-feed-title">Latest on X</h3>
-                    <a class="x-feed-follow" href="https://x.com/DeepthinkUmich" target="_blank" rel="noopener noreferrer">Follow</a>
+            <!-- Posts on X and LinkedIn beside the news, filled in by script.js. A panel stays hidden while it has nothing to show. -->
+            <div class="side-feeds">
+            <!-- X: posts.json on the x-feed branch, written daily by .github/workflows/x-feed.yml -->
+            <aside class="side-feed x-feed" id="x-feed" aria-label="Recent posts on X" data-feed="https://raw.githubusercontent.com/deepthink-umich/deepthink-umich.github.io/x-feed/posts.json" hidden>
+                <div class="side-feed-header">
+                    <svg class="side-feed-logo x-feed-logo" viewBox="0 0 24 24" role="img" aria-label="X"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                    <h3 class="side-feed-title">Latest on X</h3>
+                    <a class="side-feed-follow" href="https://x.com/DeepthinkUmich" target="_blank" rel="noopener noreferrer">Follow</a>
                 </div>
-                <div class="x-feed-posts" tabindex="0"></div>
+                <div class="side-feed-posts" tabindex="0"></div>
             </aside>
+            <!-- LinkedIn: the posts listed in linkedin-posts.txt, shown with LinkedIn's own embeds -->
+            <aside class="side-feed linkedin-feed" id="linkedin-feed" aria-label="Recent posts on LinkedIn" data-feed="linkedin-posts.txt" hidden>
+                <div class="side-feed-header">
+                    <i class="fab fa-linkedin side-feed-logo linkedin-feed-logo" aria-hidden="true"></i>
+                    <h3 class="side-feed-title">Latest on LinkedIn</h3>
+                    <a class="side-feed-follow" href="https://www.linkedin.com/in/deepthink-lab-1b5015393" target="_blank" rel="noopener noreferrer">Follow</a>
+                </div>
+                <div class="side-feed-posts" tabindex="0"></div>
+            </aside>
+            </div>
             </div>
         </div>
     </section>

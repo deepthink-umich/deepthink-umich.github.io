@@ -7326,33 +7326,39 @@ section {
     }
 }
 
-/* ===== X posts next to Recent News ===== */
-.x-feed[hidden] {
+/* ===== Posts on X and LinkedIn next to Recent News ===== */
+.side-feed[hidden] {
     display: none;
 }
 
-.news.has-x-feed .container {
+.news.has-side-feeds .container {
     max-width: 1360px;
 }
 
-.news.has-x-feed .news-layout {
+.news.has-side-feeds .news-layout {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 360px;
     gap: 1.5rem;
     align-items: start;
 }
 
-.news.has-x-feed .news-timeline {
+.news.has-side-feeds .news-timeline {
     width: 100%;
     max-width: none;
     margin: 0;
 }
 
-.x-feed {
+.news.has-side-feeds .side-feeds {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-top: 26px; /* lines up with the first news category */
+}
+
+.side-feed {
     display: flex;
     flex-direction: column;
     max-height: 760px;
-    margin-top: 26px; /* lines up with the first news category */
     overflow: hidden;
     border: 1px solid rgba(0, 39, 76, 0.12);
     border-radius: 14px;
@@ -7360,7 +7366,7 @@ section {
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
 }
 
-.x-feed-header {
+.side-feed-header {
     display: flex;
     align-items: center;
     gap: 0.6rem;
@@ -7368,14 +7374,24 @@ section {
     border-bottom: 1px solid rgba(0, 39, 76, 0.12);
 }
 
-.x-feed-logo {
+.side-feed-logo {
     flex-shrink: 0;
     width: 20px;
     height: 20px;
+}
+
+.x-feed-logo {
     fill: #000000;
 }
 
-.x-feed-title {
+.linkedin-feed-logo {
+    width: auto;
+    height: auto;
+    font-size: 22px;
+    color: #0a66c2;
+}
+
+.side-feed-title {
     flex: 1;
     margin: 0;
     font-size: 1.1rem;
@@ -7383,7 +7399,7 @@ section {
     color: var(--primary-color);
 }
 
-.x-feed-follow {
+.side-feed-follow {
     padding: 0.25rem 0.9rem;
     border-radius: 999px;
     background: var(--primary-color);
@@ -7393,12 +7409,30 @@ section {
     text-decoration: none;
 }
 
-.x-feed-follow:hover {
+.side-feed-follow:hover {
     background: #1e3a8a;
 }
 
-.x-feed-posts {
+.side-feed-posts {
     overflow-y: auto;
+}
+
+/* LinkedIn's embeds draw their own cards and cannot report their height, which is set per
+   post for a width of about 340px. Wider panels (when stacked below the news) get columns. */
+.linkedin-feed .side-feed-posts {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 340px));
+    justify-content: center;
+    align-content: start;
+    gap: 0.75rem;
+    padding: 0.75rem;
+    background: #f4f2ee;
+}
+
+.linkedin-post {
+    display: block;
+    width: 100%;
+    border: 0;
 }
 
 .x-post {
@@ -7646,12 +7680,15 @@ section {
 }
 
 @media (max-width: 1100px) {
-    .news.has-x-feed .news-layout {
+    .news.has-side-feeds .news-layout {
         grid-template-columns: minmax(0, 1fr);
     }
 
-    .x-feed {
-        max-height: 560px;
+    .news.has-side-feeds .side-feeds {
         margin-top: 0;
+    }
+
+    .side-feed {
+        max-height: 560px;
     }
 }
