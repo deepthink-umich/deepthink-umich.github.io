@@ -1,0 +1,589 @@
+{
+ "accounts": {
+  "1995279855580332032": {
+   "id": "1995279855580332032",
+   "username": "DeepthinkUmich",
+   "name": "DeepThink Lab",
+   "avatar": "https://pbs.twimg.com/profile_images/1995285208011063296/iDar4Cy0_bigger.jpg",
+   "checked": "2026-12-12",
+   "since_id": "2098064494345781580"
+  },
+  "274345625": {
+   "id": "274345625",
+   "username": "qu_1006",
+   "name": "Qing Qu",
+   "avatar": "https://pbs.twimg.com/profile_images/2116677697849950208/sWXd_aqv_bigger.jpg",
+   "checked": "2026-12-12",
+   "since_id": "2128337627375948027"
+  }
+ },
+ "accounts_checked": "2026-12-12",
+ "accounts_source": "0ea56837fcd6",
+ "posts": [
+  {
+   "id": "2128337627375948027",
+   "original_id": "2128337627375948027",
+   "edited": false,
+   "author_id": "274345625",
+   "created_at": "2026-12-03T03:56:47.000Z",
+   "text": [
+    "Next Monday we will present a tutorial on  “Principles of Deep Representation Learning via Low-Dimensional Models”! at ",
+    {
+     "text": "#NeurIPS2026",
+     "url": "https://x.com/hashtag/NeurIPS2026"
+    },
+    ", please join us if you are around!\n\n📅 Dec 7, 2–5 PM AEDT\n📍 Parkside 1, ICC Sydney\n",
+    {
+     "text": "deepthink-umich.github.io/tutorial/neuri…",
+     "url": "https://t.co/cIrSqfyFpw"
+    }
+   ],
+   "media": [
+    {
+     "type": "photo",
+     "image": "https://pbs.twimg.com/media/HYlfrtYXEAAEXSG.jpg",
+     "alt": "",
+     "width": 1086,
+     "height": 1448
+    }
+   ]
+  },
+  {
+   "id": "2125421071197175933",
+   "original_id": "2125421071197175933",
+   "edited": false,
+   "author_id": "274345625",
+   "created_at": "2026-11-25T02:47:26.000Z",
+   "text": [
+    "Our group’s GitHub is now live: \n",
+    {
+     "text": "github.com/deepthink-umich",
+     "url": "https://t.co/wqrJBtWTuP"
+    },
+    "\n\nIn the future, we will use this space to share code and project updates from our research. We’re committed to open, reproducible research and look forward to sharing our work with the community!"
+   ],
+   "media": []
+  },
+  {
+   "id": "2122161893456613637",
+   "original_id": "2122161893456613637",
+   "edited": false,
+   "author_id": "274345625",
+   "created_at": "2026-11-16T02:56:37.000Z",
+   "text": [
+    "Excited to attend SIAM MDS26 this week, with ",
+    {
+     "text": "@MoleiTaoMath",
+     "url": "https://x.com/MoleiTaoMath"
+    },
+    ", we are organizing a couple of events. Happy to meet with old and new friends! ",
+    {
+     "text": "#SIAMMDS26",
+     "url": "https://x.com/hashtag/SIAMMDS26"
+    },
+    " ",
+    {
+     "text": "#DiffusionModels",
+     "url": "https://x.com/hashtag/DiffusionModels"
+    },
+    " ",
+    {
+     "text": "#GenerativeAI",
+     "url": "https://x.com/hashtag/GenerativeAI"
+    },
+    " ",
+    {
+     "text": "#MachineLearning",
+     "url": "https://x.com/hashtag/MachineLearning"
+    },
+    " ",
+    {
+     "text": "#DataScience",
+     "url": "https://x.com/hashtag/DataScience"
+    }
+   ],
+   "media": [
+    {
+     "type": "photo",
+     "image": "https://pbs.twimg.com/media/HXNurKgawAE3HDg.jpg",
+     "alt": "",
+     "width": 2160,
+     "height": 2700
+    }
+   ]
+  },
+  {
+   "id": "2107488471384236166",
+   "original_id": "2107488471384236166",
+   "edited": false,
+   "author_id": "274345625",
+   "created_at": "2026-10-06T15:09:41.000Z",
+   "text": [
+    "Our paper has received J2C Certification 🫶 ",
+    {
+     "text": "x.com/chensiyich/sta…",
+     "url": "https://t.co/jFfpdpX6tJ"
+    }
+   ],
+   "media": []
+  },
+  {
+   "id": "2097028244574716174",
+   "original_id": "2097028244574716174",
+   "edited": false,
+   "author_id": "1823845422546477057",
+   "created_at": "2026-09-07T18:24:29.000Z",
+   "text": [
+    "Excited to share that VoLo: A Physical Orchestrator for Open-Vocabulary Long-Horizon Manipulation has been accepted to ",
+    {
+     "text": "#CoRL2026",
+     "url": "https://x.com/hashtag/CoRL2026"
+    },
+    "! 🎉🤖\n\nVoLo explores agentic robotics for long-horizon, open-vocabulary tasks, where a VLM acts as the robot’s brain with memory to reason, plan, monitor, detect failures, recover, and orchestrate tools—including VLA/WAMs, vision models, and action primitives.\n\nWe also introduce RoboVoLo, a high-fidelity simulation benchmark with 126 tasks spanning common sense, memory/state tracking, complex references, and world knowledge, together with detailed diagnosis of current system limitations.\n\nThis work was done during my internship at ",
+    {
+     "text": "@nvidia",
+     "url": "https://x.com/nvidia"
+    },
+    " ",
+    {
+     "text": "@NVIDIAAI",
+     "url": "https://x.com/NVIDIAAI"
+    },
+    " ",
+    {
+     "text": "@NVIDIARobotics",
+     "url": "https://x.com/NVIDIARobotics"
+    },
+    ". Huge thanks to all collaborators ",
+    {
+     "text": "@HugoHadfield1",
+     "url": "https://x.com/HugoHadfield1"
+    },
+    ", Alexander Zook, ",
+    {
+     "text": "@mikacuy",
+     "url": "https://x.com/mikacuy"
+    },
+    ", ",
+    {
+     "text": "@luke_ch_song",
+     "url": "https://x.com/luke_ch_song"
+    },
+    ", ",
+    {
+     "text": "@erwincoumans",
+     "url": "https://x.com/erwincoumans"
+    },
+    ", ",
+    {
+     "text": "@xuningy",
+     "url": "https://x.com/xuningy"
+    },
+    ", Faisal Ladhak, ",
+    {
+     "text": "@BirchfieldStan",
+     "url": "https://x.com/BirchfieldStan"
+    },
+    ", Jonathan Tremblay, and ",
+    {
+     "text": "@robovalts",
+     "url": "https://x.com/robovalts"
+    },
+    "!\n\n🔗 Project: ",
+    {
+     "text": "chicychen.github.io/VoLo/",
+     "url": "https://t.co/Q2pEymnWim"
+    },
+    "\n💻 Code: ",
+    {
+     "text": "github.com/NVlabs/VoLoAge…",
+     "url": "https://t.co/AwuKKrS0U8"
+    },
+    "\n📊 RoboVoLo Benchmark: ",
+    {
+     "text": "github.com/NVlabs/RoboVoLo",
+     "url": "https://t.co/9IULOYNVOw"
+    },
+    "\n\nLooking forward to discussions at CoRL 2026 — hope to meet many of you in person!\n",
+    {
+     "text": "#CoRL2026",
+     "url": "https://x.com/hashtag/CoRL2026"
+    },
+    " ",
+    {
+     "text": "#AgenticRobotics",
+     "url": "https://x.com/hashtag/AgenticRobotics"
+    },
+    " ",
+    {
+     "text": "#Robotics",
+     "url": "https://x.com/hashtag/Robotics"
+    },
+    " ",
+    {
+     "text": "#EmbodiedAI",
+     "url": "https://x.com/hashtag/EmbodiedAI"
+    },
+    " ",
+    {
+     "text": "#RobotLearning",
+     "url": "https://x.com/hashtag/RobotLearning"
+    },
+    " ",
+    {
+     "text": "#PhysicalAI",
+     "url": "https://x.com/hashtag/PhysicalAI"
+    },
+    " ",
+    {
+     "text": "#NVIDIA",
+     "url": "https://x.com/hashtag/NVIDIA"
+    }
+   ],
+   "media": [
+    {
+     "type": "photo",
+     "image": "https://pbs.twimg.com/media/HRokC8OakAAz3iT.png",
+     "alt": "",
+     "width": 3000,
+     "height": 2067
+    }
+   ],
+   "repost_id": "2098064494345781580",
+   "reposted_by": "1995279855580332032",
+   "author": {
+    "id": "1823845422546477057",
+    "username": "ChenSiyich",
+    "name": "Siyi (Stella) Chen ✈️ NeurIPS Atlanta",
+    "avatar": "https://pbs.twimg.com/profile_images/2028584475764969472/n6x70fC7_bigger.jpg"
+   }
+  },
+  {
+   "id": "2084354648593379789",
+   "original_id": "2084354648593379789",
+   "edited": false,
+   "author_id": "1995279855580332032",
+   "created_at": "2026-08-03T19:04:08.000Z",
+   "text": [
+    "🎉 Huge congratulations to Alec Xu on receiving the J. Robert Beyster Computational Innovation Fellowship!\n\nAlec is the fourth student in our group to receive a school-level fellowship—an incredibly well-deserved recognition. Congratulations, Alec! 👏\n\nLearn more: ",
+    {
+     "text": "beyster.engin.umich.edu/fellows-progra…",
+     "url": "https://t.co/mToigObwzW"
+    }
+   ],
+   "media": []
+  },
+  {
+   "id": "2079264795833040905",
+   "original_id": "2079264795833040905",
+   "edited": false,
+   "author_id": "1995279855580332032",
+   "created_at": "2026-07-20T17:58:52.000Z",
+   "text": [
+    "Congrats to Soo Min Kwon, Alec Xu, and Can Yaras on winning the Best Paper Award at AISTATS Workshop on Causality in the Age of AI Scaling, for the paper: Out-of-Distribution Generalization of In-Context Learning: A Low-Dimensional Subspace Perspective! A great result, and very well deserved!\n\nPaper Link: ",
+    {
+     "text": "arxiv.org/abs/2505.14808",
+     "url": "https://t.co/5bXallV2g6"
+    }
+   ],
+   "media": []
+  },
+  {
+   "id": "2041533527510929588",
+   "original_id": "2041533527510929588",
+   "edited": false,
+   "author_id": "1995279855580332032",
+   "created_at": "2026-04-07T15:08:17.000Z",
+   "text": [],
+   "media": [],
+   "article": {
+    "title": "Understanding memorization and generalization in modern generative AI",
+    "preview": "Following my previous post of our ICML workshop, https://lnkd.in/gGxYGDuP, understanding memorization and generalization in modern generative AI models has become an increasingly important topic—not"
+   }
+  },
+  {
+   "id": "2037682056138727641",
+   "original_id": "2037682056138727641",
+   "edited": false,
+   "author_id": "274345625",
+   "created_at": "2026-03-28T00:03:55.000Z",
+   "text": [
+    "I am deeply grateful for all the support from my students, colleagues, family, and friends. 🙏 Very honored to receive this awards 🫡 ",
+    {
+     "text": "x.com/UMichECE/statu…",
+     "url": "https://t.co/kcKtQVoHq1"
+    }
+   ],
+   "media": []
+  },
+  {
+   "id": "2028959361134157827",
+   "original_id": "2028959361134157827",
+   "edited": false,
+   "author_id": "1823845422546477057",
+   "created_at": "2026-03-03T22:23:02.000Z",
+   "text": [
+    "🎉 Accepted to ",
+    {
+     "text": "#CVPR2026",
+     "url": "https://x.com/hashtag/CVPR2026"
+    },
+    "\n\n🔎 VLMs fall short on complex spatial reasoning.\nThey struggle with:\n• Precise geometric perception\n• Multi-step reasoning grounded in 3D\n• Adapting perception dynamically to task and context\n\n🚀 We propose a solution: visual tool-augmented spatial reasoning —\nbridging perception and multi-step reasoning through diverse, error-aware, adaptive vision tool use.\nAnd we go one step further:\n🤖 enabling robot control by treating robots themselves as tools.\n\nOur framework is powered by:\n⚡ Double Interactive RL (DIRL), a new training framework combining demonstrations + real exploration\n🛠 Real interaction with specialized computer vision models during RL\n🤖 Toolshed, a scalable, asynchronous system for multimodal execution of vision tools and robots-as-tools\n\n🔗 Project: ",
+    {
+     "text": "spacetools.github.io",
+     "url": "https://t.co/xNLUjiNG4j"
+    },
+    "\n</> Code: ",
+    {
+     "text": "github.com/spacetools/Spa…",
+     "url": "https://t.co/MT3wd3MeF6"
+    },
+    "\nToolshed is released with frontier-model demos.\nFull training & evaluation release coming soon.\n\nDone during my internship ",
+    {
+     "text": "@NVIDIA",
+     "url": "https://x.com/NVIDIA"
+    },
+    " — big thanks to the amazing collaborators! 🙌\n\n",
+    {
+     "text": "#CVPR2026",
+     "url": "https://x.com/hashtag/CVPR2026"
+    },
+    " ",
+    {
+     "text": "#EmbodiedAI",
+     "url": "https://x.com/hashtag/EmbodiedAI"
+    },
+    " ",
+    {
+     "text": "#ComputerVision",
+     "url": "https://x.com/hashtag/ComputerVision"
+    },
+    " ",
+    {
+     "text": "#Robotics",
+     "url": "https://x.com/hashtag/Robotics"
+    },
+    " ",
+    {
+     "text": "#ReinforcementLearning",
+     "url": "https://x.com/hashtag/ReinforcementLearning"
+    },
+    " ",
+    {
+     "text": "#MultimodalAI",
+     "url": "https://x.com/hashtag/MultimodalAI"
+    }
+   ],
+   "media": [
+    {
+     "type": "video",
+     "image": "https://pbs.twimg.com/amplify_video_thumb/2028958703039193089/img/8ZOwQiRTyRjJ53Cx.jpg",
+     "alt": "",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "repost_id": "2029325959300542772",
+   "reposted_by": "1995279855580332032",
+   "author": {
+    "id": "1823845422546477057",
+    "username": "ChenSiyich",
+    "name": "Siyi (Stella) Chen ✈️ NeurIPS Atlanta",
+    "avatar": "https://pbs.twimg.com/profile_images/2028584475764969472/n6x70fC7_bigger.jpg"
+   }
+  },
+  {
+   "id": "2022821616904716616",
+   "original_id": "2022821616904716616",
+   "edited": false,
+   "author_id": "1995279855580332032",
+   "created_at": "2026-02-14T23:53:50.000Z",
+   "text": [
+    "We’re excited to share our paper, “Out-of-Distribution Generalization of In-Context Learning: A Low-Dimensional Subspace Perspective,” has been accepted to AISTATS 2026! Congratulations, Soo Min and Alec!"
+   ],
+   "media": [],
+   "thread": [
+    {
+     "id": "2022822502142214186",
+     "original_id": "2022822502142214186",
+     "edited": false,
+     "text": [
+      "Understanding why in-context learning (ICL) can seemingly generalize to out-of-distribution (OOD) tasks remains limited. In this paper, we take a step towards demystifying this."
+     ],
+     "media": []
+    },
+    {
+     "id": "2022822643960017358",
+     "original_id": "2022822643960017358",
+     "edited": false,
+     "text": [
+      "Theoretically, we focus our study on a linear attention model and linear regression tasks, where the task vectors are sampled from low-dimensional subspaces."
+     ],
+     "media": []
+    },
+    {
+     "id": "2022822763803914351",
+     "original_id": "2022822763803914351",
+     "edited": false,
+     "text": [
+      "We rigorously prove:\nTransformers trained on tasks from a union of subspaces during training can then generalize to any task in the span of that union at test time.Transformers trained on tasks from a single subspace do not generalize well to tasks outside of the subspace."
+     ],
+     "media": []
+    },
+    {
+     "id": "2022822876148306407",
+     "original_id": "2022822876148306407",
+     "edited": false,
+     "text": [
+      "Experiments indicate our results hold in nonlinear Transformers (GPT-2) and nonlinear function classes, which is beyond our simplified theoretical setting.\n\nLink to arXiv version: ",
+      {
+       "text": "arxiv.org/abs/2505.14808",
+       "url": "https://t.co/57L8TFzf57"
+      }
+     ],
+     "media": []
+    },
+    {
+     "id": "2022824618583560539",
+     "original_id": "2022824618583560539",
+     "edited": false,
+     "text": [
+      {
+       "text": "#AISTATS",
+       "url": "https://x.com/hashtag/AISTATS"
+      },
+      " ",
+      {
+       "text": "#incontextlearning",
+       "url": "https://x.com/hashtag/incontextlearning"
+      }
+     ],
+     "media": []
+    }
+   ]
+  },
+  {
+   "id": "2022401244816642210",
+   "original_id": "2022401244816642210",
+   "edited": false,
+   "author_id": "1995279855580332032",
+   "created_at": "2026-02-13T20:03:25.000Z",
+   "text": [
+    "We’re excited to share our paper, “Linearly Separable Features in Shallow Nonlinear Networks: Width Scales Polynomially with Intrinsic Data Dimension,” has been accepted to AISTATS 2026! Congratulations, Alec!"
+   ],
+   "media": [],
+   "thread": [
+    {
+     "id": "2022401359967109472",
+     "original_id": "2022401359967109472",
+     "edited": false,
+     "text": [
+      "Previous empirical observations indicate the features from the early layers in deep neural networks become increasingly linearly separable. In this work, we aim to provide a theoretical characterization of this phenomena."
+     ],
+     "media": []
+    },
+    {
+     "id": "2022401412140011557",
+     "original_id": "2022401412140011557",
+     "edited": false,
+     "text": [
+      "Motivated by the low intrinsic dimensionality of images, we model the input data as lying on a union of low-dimensional subspaces."
+     ],
+     "media": []
+    },
+    {
+     "id": "2022401711600705586",
+     "original_id": "2022401711600705586",
+     "edited": false,
+     "text": [
+      "Under this data model, we rigorously prove that a single random nonlinear layer transforms the data into linearly separable sets."
+     ],
+     "media": []
+    },
+    {
+     "id": "2022401830488309982",
+     "original_id": "2022401830488309982",
+     "edited": false,
+     "text": [
+      "Notably, our result states a network width that is polynomial with the intrinsic dimension suffices, bridging the gap between previous theoretical guarantees and empirical observations."
+     ],
+     "media": []
+    },
+    {
+     "id": "2022401870246089136",
+     "original_id": "2022401870246089136",
+     "edited": false,
+     "text": [
+      "Experiments on synthetic and real data show similar conclusions hold beyond our theoretical setting.\n\nLink to arXiv version: ",
+      {
+       "text": "arxiv.org/abs/2501.02364",
+       "url": "https://t.co/jydBsHzuc1"
+      }
+     ],
+     "media": []
+    }
+   ]
+  },
+  {
+   "id": "2012007618831925560",
+   "original_id": "2012007618831925560",
+   "edited": false,
+   "author_id": "1995279855580332032",
+   "created_at": "2026-01-16T03:42:52.000Z",
+   "text": [
+    "We are delighted to announce that Xiao Li has successfully defended his PhD dissertation. Congratulations, Dr. Li! 🎓"
+   ],
+   "media": [
+    {
+     "type": "photo",
+     "image": "https://pbs.twimg.com/media/G-wWKtPbQAYZYLR.jpg",
+     "alt": "",
+     "width": 4096,
+     "height": 2733
+    },
+    {
+     "type": "photo",
+     "image": "https://pbs.twimg.com/media/G-wWKtSaUAEh-FO.jpg",
+     "alt": "",
+     "width": 4096,
+     "height": 2733
+    },
+    {
+     "type": "photo",
+     "image": "https://pbs.twimg.com/media/G-wWKs1WYAA70nd.jpg",
+     "alt": "",
+     "width": 4096,
+     "height": 2733
+    },
+    {
+     "type": "photo",
+     "image": "https://pbs.twimg.com/media/G-wWKszXIAA6MLo.jpg",
+     "alt": "",
+     "width": 4096,
+     "height": 3072
+    }
+   ],
+   "thread": [
+    {
+     "id": "2012007964975198488",
+     "original_id": "2012007964975198488",
+     "edited": false,
+     "text": [
+      "Dr. Li is the first PhD graduate of our lab and one of the most dedicated, charismatic, and resilient students we have had. Over the past five years, Xiao has been an integral part of our DeepThink Lab, contributing significantly to our work on representation learning."
+     ],
+     "media": []
+    },
+    {
+     "id": "2012008180738662742",
+     "original_id": "2012008180738662742",
+     "edited": false,
+     "text": [
+      "Let’s congratulate Dr. Li on this tremendous milestone! We are incredibly proud of his achievements and wish him all the very best as he begins this new chapter at The University of Hong Kong."
+     ],
+     "media": []
+    }
+   ]
+  }
+ ],
+ "pending": []
+}
