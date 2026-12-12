@@ -1376,7 +1376,10 @@ document.addEventListener('DOMContentLoaded', initializeXFeed);
 
 /* ===== LinkedIn posts listed in linkedin-posts.txt, shown with LinkedIn's own embeds ===== */
 const LINKEDIN_MAX_POSTS = 10;
-const LINKEDIN_POST_HEIGHT = 680; // LinkedIn's embeds cannot report their height, so one is set
+const LINKEDIN_POST_HEIGHT = 650; // LinkedIn's embeds cannot report their height, so one is set
+// Narrower than about 350px, LinkedIn wraps a post's Like, Comment and Share buttons onto two
+// rows. So every post is laid out 360px wide, and scaled down where the panel is narrower.
+const LINKEDIN_POST_WIDTH = 360;
 
 // One line of linkedin-posts.txt: a post's link (or LinkedIn's embed code), then optionally
 // a height in pixels for a post that would otherwise be cut off or leave empty space.
@@ -1408,15 +1411,29 @@ function compareLinkedInNewestFirst(a, b) {
 
 function createLinkedInPost(entry) {
     const frame = document.createElement('iframe');
-    frame.className = 'linkedin-post';
     // collapsed=1: long text is folded behind "...more", which suits the narrow panel.
     frame.src = `https://www.linkedin.com/embed/feed/update/${entry.urn}?collapsed=1`;
     // Inline, because the mobile styles give every iframe height: auto.
+    frame.style.width = `${LINKEDIN_POST_WIDTH}px`;
     frame.style.height = `${entry.height}px`;
     frame.title = 'Post on LinkedIn';
     frame.loading = 'lazy';
     frame.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox');
-    return frame;
+
+    const post = document.createElement('div');
+    post.className = 'linkedin-post';
+    post.dataset.height = entry.height;
+    post.append(frame);
+    return post;
+}
+
+// Scale each post down to the width it has, when that is less than LINKEDIN_POST_WIDTH.
+function fitLinkedInPosts(posts) {
+    posts.querySelectorAll('.linkedin-post').forEach(post => {
+        const scale = Math.min(1, post.clientWidth / LINKEDIN_POST_WIDTH);
+        post.firstElementChild.style.transform = scale < 1 ? `scale(${scale})` : '';
+        post.style.height = `${Math.ceil(post.dataset.height * scale)}px`;
+    });
 }
 
 async function initializeLinkedInFeed() {
@@ -1435,8 +1452,11 @@ async function initializeLinkedInFeed() {
             .slice(0, LINKEDIN_MAX_POSTS);
         if (!entries.length) return;
 
-        panel.querySelector('.side-feed-posts').replaceChildren(...entries.map(createLinkedInPost));
+        const posts = panel.querySelector('.side-feed-posts');
+        posts.replaceChildren(...entries.map(createLinkedInPost));
         showSideFeed(panel);
+        fitLinkedInPosts(posts);
+        new ResizeObserver(() => fitLinkedInPosts(posts)).observe(posts);
     } catch (error) {
         console.warn('LinkedIn posts could not be loaded:', error);
     }

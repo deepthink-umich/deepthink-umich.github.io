@@ -7337,7 +7337,7 @@ section {
 
 .news.has-side-feeds .news-layout {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 360px;
+    grid-template-columns: minmax(0, 1fr) 386px; /* leaves LinkedIn posts 360px (see script.js) */
     gap: 1.5rem;
     align-items: start;
 }
@@ -7418,10 +7418,11 @@ section {
 }
 
 /* LinkedIn's embeds draw their own cards and cannot report their height, which is set per
-   post for a width of about 340px. Wider panels (when stacked below the news) get columns. */
+   post for a width of 360px; script.js scales a post down where it has less room. Wider
+   panels (when stacked below the news) get columns. */
 .linkedin-feed .side-feed-posts {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 340px));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 360px));
     justify-content: center;
     align-content: start;
     gap: 0.75rem;
@@ -7430,9 +7431,14 @@ section {
 }
 
 .linkedin-post {
+    overflow: hidden;
+}
+
+.linkedin-post iframe {
     display: block;
-    width: 100%;
+    max-width: none; /* drawn at full width, then scaled */
     border: 0;
+    transform-origin: top left;
 }
 
 .x-post {

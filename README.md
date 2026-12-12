@@ -18,6 +18,18 @@ not appear locally because browsers cache stylesheets for faster loading. A hard
 refresh forces the browser to reload those files: use `Ctrl+Shift+R` on
 Windows/Linux or `Cmd+Shift+R` on macOS.
 
+⭐ Every page loads `styles.css?v=...` and `script.js?v=...`. **After changing
+`styles.css` or `script.js`, change that `v=` number on all pages** (today's date is
+a good value), for example on macOS:
+
+```sh
+sed -i '' -E 's/(styles\.css|script\.js)\?v=[0-9]+/\1?v=20261231/' *.html
+```
+
+Visitors' browsers keep each file for up to 10 minutes. Without a new number, a
+visitor can get the new page with the old script (or the reverse), and parts of
+the page that depend on both can break or disappear.
+
 ## X Posts on the Homepage
 
 The "Latest on X" panel next to Recent News shows recent posts from the lab account and
@@ -65,8 +77,8 @@ other sites read members' posts, so posts are added by hand:
 - **Add a post:** open it on LinkedIn, click `...` → `Copy link to post`, and paste the link
   on a new line of `linkedin-posts.txt`. Only public posts can be shown; add members' posts
   only with their agreement.
-- **Height:** an embed cannot tell the page how tall it is, so each one is 680 pixels high.
-  If a post is cut off or leaves empty space, put a height after its link, separated by a
-  space, such as `... 640`.
+- **Height:** an embed cannot tell the page how tall it is, so each one is 650 pixels high
+  (laid out 360 pixels wide, and scaled down on narrow screens). If a post is cut off or
+  leaves empty space, put a height after its link, separated by a space, such as `... 640`.
 - **Remove a post:** delete its line. With no posts listed, the panel is hidden.
 

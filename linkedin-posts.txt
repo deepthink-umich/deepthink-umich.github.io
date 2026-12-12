@@ -6,13 +6,14 @@
 # Posts appear newest first, whatever their order here. Lines starting with # are ignored.
 #
 # A post that looks cut off, or that leaves empty space below it, can be given its own height
-# in pixels after the link, separated by a space. The default is 680. For example:
+# in pixels (as laid out 360 pixels wide) after the link, separated by a space. The default is
+# 650. For example:
 #   https://www.linkedin.com/posts/name_title-activity-7133480873047293952-HKOg 640
 
-https://www.linkedin.com/feed/update/urn:li:activity:7534103844922867714/ 690
-https://www.linkedin.com/feed/update/urn:li:activity:7534001187331940352/ 654
-https://www.linkedin.com/posts/qing-q-1a0b9746_our-groups-github-is-now-live-httpslnkdin-share-7531186521278791680-vJAH/ 677
-https://www.linkedin.com/feed/update/urn:li:activity:7528081142110011393/ 732
-https://www.linkedin.com/posts/qing-q-1a0b9746_siammds26-siammds26-diffusionmodels-share-7527547955382226945-hAJC/ 690
-https://www.linkedin.com/feed/update/urn:li:activity:7526167613773717504/ 789
-https://www.linkedin.com/posts/qing-q-1a0b9746_congrats-alec-xu-a-proud-advisor-moment-share-7511475528114184195-4GPk/ 1109
+https://www.linkedin.com/feed/update/urn:li:activity:7534103844922867714/ 652
+https://www.linkedin.com/feed/update/urn:li:activity:7534001187331940352/ 629
+https://www.linkedin.com/posts/qing-q-1a0b9746_our-groups-github-is-now-live-httpslnkdin-share-7531186521278791680-vJAH/ 659
+https://www.linkedin.com/feed/update/urn:li:activity:7528081142110011393/ 694
+https://www.linkedin.com/posts/qing-q-1a0b9746_siammds26-siammds26-diffusionmodels-share-7527547955382226945-hAJC/ 652
+https://www.linkedin.com/feed/update/urn:li:activity:7526167613773717504/ 771
+https://www.linkedin.com/posts/qing-q-1a0b9746_congrats-alec-xu-a-proud-advisor-moment-share-7511475528114184195-4GPk/ 1060
