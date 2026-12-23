@@ -6,7 +6,7 @@ name: Sync X posts
 
 on:
   schedule:
-    - cron: '17 13 * * *'  # daily, 8:17 am in Ann Arbor (EST)
+    - cron: '17 13 * * 1'  # weekly, Mondays 8:17 am in Ann Arbor (EST)
   workflow_dispatch:
     inputs:
       refresh_accounts:

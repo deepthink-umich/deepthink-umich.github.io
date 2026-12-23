@@ -5,7 +5,7 @@ Usage: fetch_x_feed.py ACCOUNTS.json PREVIOUS.json OUTPUT.json
 Environment: X_BEARER_TOKEN (required), ANTHROPIC_API_KEY (for the review),
              REFRESH_ACCOUNTS=true to re-read the account list now.
 
-Each run (once a day):
+Each run (once a week):
   1. Once a month, or when x-accounts.json changes, re-read who to follow: the members
      of the X List plus the accounts listed by name, with their names and avatars.
   2. Read only the posts each account published since the previous run. Replies are
@@ -31,7 +31,8 @@ X_API = "https://api.x.com/2/"
 MAX_SHOWN = 20             # posts shown on the site, over all accounts
 MAX_PENDING = 50           # posts kept (by id only) while they wait for a review
 FIRST_RUN_POSTS = 20       # posts read for a newly added account, replies included
-ACCOUNT_MAX_AGE_DAYS = 30  # how long the account list, names and avatars are reused
+ACCOUNT_MAX_AGE_DAYS = 28  # how long the account list, names and avatars are reused
+                           # (4 weeks, so the weekly runs re-read it once a month)
 MAX_REVIEWS_PER_RUN = 40   # the rest wait for the next run
 
 REVIEW_MODEL = "claude-opus-5-5"

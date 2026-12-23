@@ -40,10 +40,10 @@ post that the lab account reposted appears once, marked as reposted by the lab, 
 review.
 
 - **How it updates:** the `Sync X posts` GitHub Action (`.github/workflows/x-feed.yml`)
-  runs once a day. It reads the posts published since the previous run through the X API,
-  has Claude review them, and saves the result as `posts.json` on the `x-feed` branch.
-  Nothing is committed to `main`. The page reads that file directly, so changes appear
-  without a site rebuild.
+  runs once a week, on Mondays. It reads the posts published since the previous run
+  through the X API, has Claude review them, and saves the result as `posts.json` on the
+  `x-feed` branch. Nothing is committed to `main`. The page reads that file directly, so
+  changes appear without a site rebuild. To show a new post sooner, run it by hand (below).
 - **Who is followed** (`x-accounts.json`):
   - `x_list`: the URL or ID of an X List. Add or remove members on X. The member list is
     re-read once a month; to apply a change now, run the action by hand with
