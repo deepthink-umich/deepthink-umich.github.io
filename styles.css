@@ -2579,10 +2579,17 @@ section {
     transition: color 0.2s ease;
 }
 
-.pub-link i {
+.pub-link i,
+.pub-link .arxiv-icon {
     color: var(--text-light);
     font-size: 0.85em;
     transition: color 0.2s ease;
+}
+
+.pub-link .arxiv-icon {
+    width: 0.8em;
+    height: 1.08em;
+    margin-inline-end: -0.08em;
 }
 
 .pub-link:hover {
@@ -2592,7 +2599,8 @@ section {
     text-underline-offset: 2px;
 }
 
-.pub-link:hover i {
+.pub-link:hover i,
+.pub-link:hover .arxiv-icon {
     color: var(--secondary-color);
 }
 
